@@ -30,3 +30,4 @@
 - [Changelog as Markdown](https://setsail.video/changelog/changelog.md): the same releases in plain Markdown
 - [Release feed](https://setsail.video/changelog/feed.xml): an Atom feed of every release
 - [Privacy policy](https://setsail.video/privacypolicy/): what the app can access and what, if anything, it sends
+- [Support](https://setsail.video/support/): fixes for common problems, and how to get in touch
