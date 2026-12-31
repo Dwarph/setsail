@@ -21,7 +21,7 @@ things only Pip can do (they need a login). No paid tools anywhere.
 - `.github/workflows/indexnow.yml` and `ad1499c224dcbf70d020f3d1d6b14004.txt`:
   after each Pages deploy, tells Bing and the other IndexNow engines which
   pages changed. Uses the domain in
-  `CNAME`, or pipturner.co.uk/setsail until there is one. Don't delete the key.
+  `CNAME`. Don't delete the key.
 - `check-seo.mjs`: run `node check-seo.mjs` after editing the landing page or
   the changelog. Its header comment lists what it checks. In the Porthole
   repo, the `seo-aeo-update` skill keeps all of this in step with each release.
@@ -32,21 +32,21 @@ things only Pip can do (they need a login). No paid tools anywhere.
 ## One-off setup (about half an hour)
 
 1. **Google Search Console** (search.google.com/search-console). Add a
-   *Domain* property for `pipturner.co.uk` and verify with the DNS TXT record
+   *Domain* property for `setsail.video` and verify with the DNS TXT record
    it gives you, at your domain registrar. Then Sitemaps → submit
-   `https://pipturner.co.uk/setsail/sitemap.xml`, and URL inspection →
-   request indexing for `/setsail/`.
+   `https://setsail.video/sitemap.xml`, and URL inspection →
+   request indexing for `/`.
 2. **Bing Webmaster Tools** (bing.com/webmasters). Sign in and choose
    "Import from Google Search Console". That brings the site and sitemap
    across with no second verification. Bing matters more than its market
    share suggests, because ChatGPT search and Copilot draw on its index.
 3. **Check the structured data** once it's live:
    search.google.com/test/rich-results and validator.schema.org, for both
-   `/setsail/` and `/setsail/changelog/`.
+   `/` and `/changelog/`.
 
 ## Every month (20 minutes)
 
-**Search Console and Bing:** note impressions and clicks for `/setsail/`, and
+**Search Console and Bing:** note impressions and clicks for `setsail.video`, and
 which queries show up. Queries you didn't expect are ideas for notes or FAQ
 answers.
 

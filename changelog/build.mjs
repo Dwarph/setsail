@@ -51,10 +51,10 @@ const MARKDOWN_PATH = path.join(here, 'changelog.md');
 const OUT_PATH = path.join(here, 'index.html');
 const FEED_PATH = path.join(here, 'feed.xml');
 
-const SITE_URL = 'https://pipturner.co.uk/setsail/changelog/';
+const SITE_URL = 'https://setsail.video/changelog/';
 const FEED_URL = `${SITE_URL}feed.xml`;
-const OG_IMAGE = 'https://pipturner.co.uk/setsail/assets/og.jpg';
-const APP_URL = 'https://pipturner.co.uk/setsail/';
+const OG_IMAGE = 'https://setsail.video/assets/og.jpg';
+const APP_URL = 'https://setsail.video/';
 
 /* Parsing -------------------------------------------------------------------- */
 

@@ -25,8 +25,8 @@
 
 ## Pages
 
-- [Set Sail](https://pipturner.co.uk/setsail/): what it does, common questions, and the beta signup
-- [Changelog](https://pipturner.co.uk/setsail/changelog/): every release, newest first, with dates
-- [Changelog as Markdown](https://pipturner.co.uk/setsail/changelog/changelog.md): the same releases in plain Markdown
-- [Release feed](https://pipturner.co.uk/setsail/changelog/feed.xml): an Atom feed of every release
-- [Privacy policy](https://pipturner.co.uk/setsail/privacypolicy/): what the app can access and what, if anything, it sends
+- [Set Sail](https://setsail.video/): what it does, common questions, and the beta signup
+- [Changelog](https://setsail.video/changelog/): every release, newest first, with dates
+- [Changelog as Markdown](https://setsail.video/changelog/changelog.md): the same releases in plain Markdown
+- [Release feed](https://setsail.video/changelog/feed.xml): an Atom feed of every release
+- [Privacy policy](https://setsail.video/privacypolicy/): what the app can access and what, if anything, it sends

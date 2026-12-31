@@ -111,7 +111,7 @@ function buildConfirmation(platformsRaw) {
   html.push('<tr><td style="padding-top:24px;">' +
     '<p style="margin:0;font-family:' + F_BODY + ';font-size:13px;line-height:20px;color:' + C_MUTED + ';">' +
     'You’re getting this because you signed up for the Set Sail beta at ' +
-    '<a href="' + SITE_URL + '" style="color:' + C_MUTED + ';text-decoration:underline;">pipturner.co.uk/setsail</a>. ' +
+    '<a href="' + SITE_URL + '" style="color:' + C_MUTED + ';text-decoration:underline;">setsail.video</a>. ' +
     'Want out? Reply and say so.</p></td></tr>');
 
   html.push('</table></td></tr></table></div>');

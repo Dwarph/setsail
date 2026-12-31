@@ -28,7 +28,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://pipturner.co.uk/setsail';
+const SITE = 'https://setsail.video';
 
 const errors = [];
 const warnings = [];

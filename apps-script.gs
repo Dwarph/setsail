@@ -102,11 +102,11 @@ var FROM_NAME      = 'Set Sail';
 var REPLY_TO       = 'support@pipturner.co.uk';
 var DIGEST_TO      = 'pipturner.work@gmail.com';
 
-var SITE_URL       = 'https://pipturner.co.uk/setsail/';
-var CHANGELOG_URL  = 'https://pipturner.co.uk/setsail/changelog/';
+var SITE_URL       = 'https://setsail.video/';
+var CHANGELOG_URL  = 'https://setsail.video/changelog/';
 // Gmail strips inline SVG, so the mark has to be a hosted raster. Leave
 // blank to render the email without a logo rather than a broken image.
-var LOGO_URL       = 'https://pipturner.co.uk/setsail/assets/email-logo.png';
+var LOGO_URL       = 'https://setsail.video/assets/email-logo.png';
 
 // Column layout. Status/LastSent were added after launch; ensureHeaders()
 // migrates older 3-column sheets on the next write.

@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pipturner.co.uk/setsail/sitemap.xml
+Sitemap: https://setsail.video/sitemap.xml
