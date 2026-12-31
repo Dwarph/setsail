@@ -2,6 +2,14 @@
 
 Everything new since we first set sail.
 
+## Back on Watch (v0.21.0)
+31 December 2026
+
+- Changed: The Colour background starts as a soft powder-blue glow
+- Changed: When dragging a video from Land Ahoy, it shows up as a card.
+- Changed: Improved webcam error reporting.
+- Changed: After a computer sleeps, the webcam comes back.
+
 ## Welcome Aboard (v0.20.0)
 30 December 2026
 
