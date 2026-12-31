@@ -1,5 +1,5 @@
 // Fill in with the /exec URL from the deployed Apps Script Web App
-// (see setsail/apps-script.gs). Nothing will submit until this is set.
+// (see apps-script.gs). Nothing will submit until this is set.
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxFp2g4aiT8loG4Mj_hWissMwW6AgdKbLMsnbcOxSi9B4HdL0OU7ARHQ6j6MC_ATv6k1Q/exec';
 
 const SIGNED_UP_KEY = 'ss_signed_up';

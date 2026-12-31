@@ -10,7 +10,7 @@
  *   node build.mjs                          (from inside this folder —
  *                                             where you'll usually already be,
  *                                             having just edited changelog.md)
- *   node setsail/changelog/build.mjs        (from the repo root instead)
+ *   node changelog/build.mjs                (from the repo root instead)
  *
  * changelog.md is the thing to edit for wording — a headline, a release's
  * title, the lead paragraph at the top, all plain text. Change it, run this,

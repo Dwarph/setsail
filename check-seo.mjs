@@ -3,7 +3,7 @@
  * Checks that Set Sail's search and AI-answer facts still agree with each
  * other. No dependencies; run from anywhere:
  *
- *   node setsail/check-seo.mjs
+ *   node check-seo.mjs
  *
  * Fails (exit 1) on:
  *   - JSON-LD on the landing page or changelog that doesn't parse
@@ -11,23 +11,24 @@
  *     JSON-LD (both lists are printed, so a renamed or dropped one is easy
  *     to spot)
  *   - a different number of "What it does" lines and featureList entries
- *   - a setsail/ page missing from setsail/sitemap.xml
+ *   - a page missing from sitemap.xml
  *   - a changelog page or feed.xml older than changelog.md (build.mjs not
  *     run after an edit)
- *   - a page in the site-root sitemap.xml that doesn't exist or is noindex
  *
  * Warns, without failing, when an FAQ answer's wording differs between the
  * page and the JSON-LD. That's allowed (the page can carry a link the
  * JSON-LD can't), but worth a look when one side was edited alone. Also
  * warns when the landing page's Person and the homepage's disagree on who Pip
- * is (their @id or sameAs links), since that's what ties the two together.
+ * is (their @id or sameAs links), since that's what ties the two together. The
+ * homepage is in the dwarph.github.io repo, so that check only runs when it's
+ * checked out next to this one.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://pipturner.co.uk';
+const SITE = 'https://pipturner.co.uk/setsail';
 
 const errors = [];
 const warnings = [];
@@ -105,27 +106,28 @@ const changelog = jsonLd('changelog/index.html');
 const newestInMd = /^## .+?\(v(\d+\.\d+\.\d+)\)\s*$/m.exec(read('changelog/changelog.md'))?.[1];
 const builtVersion = changelog.nodes.find((n) => n['@type'] === 'SoftwareApplication')?.softwareVersion;
 if (newestInMd !== builtVersion) {
-  errors.push(`changelog/index.html is built from v${builtVersion} but changelog.md is at v${newestInMd}. Run node setsail/changelog/build.mjs.`);
+  errors.push(`changelog/index.html is built from v${builtVersion} but changelog.md is at v${newestInMd}. Run node changelog/build.mjs.`);
 }
 let feed = '';
 try {
   feed = read('changelog/feed.xml');
 } catch {
-  errors.push('changelog/feed.xml is missing. Run node setsail/changelog/build.mjs.');
+  errors.push('changelog/feed.xml is missing. Run node changelog/build.mjs.');
 }
 if (feed && !feed.includes(`(v${newestInMd})</title>`)) {
-  errors.push(`changelog/feed.xml doesn't have v${newestInMd} yet. Run node setsail/changelog/build.mjs.`);
+  errors.push(`changelog/feed.xml doesn't have v${newestInMd} yet. Run node changelog/build.mjs.`);
 }
 
 /* Who Pip is, on the landing page and the homepage -------------------------- */
 
-const homepage = readFileSync(path.join(here, '..', 'index.html'), 'utf8');
+const homepagePath = path.join(here, '..', 'dwarph.github.io', 'index.html');
+const homepage = existsSync(homepagePath) ? readFileSync(homepagePath, 'utf8') : '';
 const homePerson = (() => {
   const body = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(homepage)?.[1];
   try {
     return body ? JSON.parse(body) : null;
   } catch (err) {
-    errors.push(`../index.html: JSON-LD doesn't parse (${err.message}).`);
+    errors.push(`homepage: JSON-LD doesn't parse (${err.message}).`);
     return null;
   }
 })();
@@ -155,25 +157,8 @@ function pages(dir) {
   return out;
 }
 for (const rel of pages('.')) {
-  const url = `${SITE}/setsail/${rel.replace(/^\.\//, '').replace(/index\.html$/, '')}`;
+  const url = `${SITE}/${rel.replace(/^\.\//, '').replace(/index\.html$/, '')}`;
   if (!listed.has(url)) errors.push(`sitemap.xml: ${url} isn't listed.`);
-}
-
-/* Site-root sitemap ------------------------------------------------------- */
-
-const rootSitemap = readFileSync(path.join(here, '..', 'sitemap.xml'), 'utf8');
-for (const [, loc] of rootSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  const rel = loc.trim().replace(`${SITE}/`, '') || 'index.html';
-  let html;
-  try {
-    html = readFileSync(path.join(here, '..', rel), 'utf8');
-  } catch {
-    errors.push(`../sitemap.xml: ${loc} has no file at ${rel}.`);
-    continue;
-  }
-  if (/<meta name="robots" content="[^"]*noindex/.test(html)) {
-    errors.push(`../sitemap.xml: ${loc} is noindex, so it shouldn't be listed.`);
-  }
 }
 
 /* Report ------------------------------------------------------------------ */

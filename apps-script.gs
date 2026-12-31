@@ -39,7 +39,7 @@
 // FIRST-TIME SETUP (only if the Sheet/script is being rebuilt): create a
 // Sheet, add both files under Extensions > Apps Script, fill in the config
 // below, then Deploy > New deployment > "Web app", Execute as "Me", Who has
-// access "Anyone", and paste the /exec URL into setsail/setsail-signup.js as
+// access "Anyone", and paste the /exec URL into setsail-signup.js as
 // SCRIPT_URL. Headers are written automatically on the first write, and an
 // existing 3-column sheet is migrated in place.
 //

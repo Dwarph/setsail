@@ -1,0 +1,7 @@
+# Everything here is open to crawlers, including AI search (OAI-SearchBot,
+# PerplexityBot, ClaudeBot, Bingbot behind Copilot and ChatGPT search).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://pipturner.co.uk/setsail/sitemap.xml

@@ -17,7 +17,7 @@
 //   - Dark mode inverts unpredictably, so every background and text colour
 //     is stated explicitly rather than inherited.
 
-// Set Sail's palette, from setsail/setsail.css. The portfolio's DESIGN.md
+// Set Sail's palette, from setsail.css. The portfolio's DESIGN.md
 // (cream/brown) is a different system — deliberately not used here.
 var C_SURFACE = '#FAFAF7';
 var C_INK     = '#1C1C1A';
