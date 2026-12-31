@@ -247,3 +247,11 @@ p { margin: 0 0 1em; }
   .latest .first { white-space: normal; }
   .latest .go { width: 100%; }
 }
+.price .was { margin: -2px 0 10px; font: 700 22px 'Outfit', system-ui, sans-serif; color: #5f5f5c; }
+.price .was s { text-decoration-thickness: 3px; text-decoration-color: #ff7a52; margin-right: 6px; font-size: 28px; }
+
+/* ---------- the demo cursor (home.js) ---------- */
+.demo-cursor { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+.demo-cursor.on { opacity: 1; }
+.demo-cursor svg { display: block; margin: -3px 0 0 -5px; transition: transform .12s; transform-origin: 5px 3px; }
+.demo-cursor.down svg { transform: scale(.85); }

@@ -358,14 +358,18 @@
       </div>
     </section>
 
-    <section class="price" id="pricing" aria-labelledby="priceHeading">
+    <section class="price" id="pricing">
       <div class="col">
-        <h2 id="priceHeading">One price. Pay once.</h2>
-        <p>No subscription, no account, no upsell.</p>
+        <h2 class="if-store">One price. Pay once.</h2>
+        <p class="if-store">No subscription, no account, no upsell.</p>
+        <h2 class="if-beta">Free while in beta</h2>
+        <p class="if-beta">No account, no card, no catch.</p>
         <div class="card">
-          <div class="amount">£19.99</div>
+          <div class="amount if-store">£19.99</div>
           <p class="if-store">Every feature, on your Mac or your PC, with updates included.</p>
-          <p class="if-beta">That’s the price when Set Sail reaches the Mac App Store and the Microsoft Store. Join the beta to try it before then.</p>
+          <div class="amount if-beta">Free</div>
+          <div class="was if-beta"><s aria-label="Normally £19.99">£19.99</s></div>
+          <p class="if-beta">Every feature, on your Mac or your PC, while Set Sail is in beta. Join now and try it first.</p>
         <a class="btn-dl if-beta" href="#get">Join the beta</a>
         <div class="badges if-store">
         <!-- TODO at launch: the two store links, and Apple's own Mac App Store badge in place of this stand-in. -->

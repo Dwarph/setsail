@@ -1440,28 +1440,25 @@ function playBubble(o) {
     const r = o.stage.getBoundingClientRect();
     return { px: e.clientX - r.left, py: e.clientY - r.top };
   };
-  grip.addEventListener("pointerdown", (e) => {
-    const { px, py } = local(e);
-    grip.setPointerCapture(e.pointerId);
+  const grab = (px, py, id) => {
     coast = null;
     jelly.setCoasting(false);
-    drag = { dx: px - x, dy: py - y, id: e.pointerId };
+    drag = { dx: px - x, dy: py - y, id };
     vel.reset();
     last = performance.now();
     jelly.wake(last);
     grip.classList.add("held");
     wake();
-  });
-  grip.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const { px, py } = local(e);
+  };
+  const moveTo = (px, py) => {
+    if (!drag) return;
     x = Math.min(Math.max(px - drag.dx, 0), W - o.size);
     y = Math.min(Math.max(py - drag.dy, 0), H - o.size);
     vel.push(performance.now(), x, y);
     wake();
-  });
-  const release = (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+  };
+  const letGo = () => {
+    if (!drag) return;
     drag = null;
     grip.classList.remove("held");
     const now = performance.now();
@@ -1484,6 +1481,21 @@ function playBubble(o) {
     }
     wake();
   };
+  const HAND = -1;
+  grip.addEventListener("pointerdown", (e) => {
+    const { px, py } = local(e);
+    grip.setPointerCapture(e.pointerId);
+    grab(px, py, e.pointerId);
+  });
+  grip.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { px, py } = local(e);
+    moveTo(px, py);
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    letGo();
+  };
   grip.addEventListener("pointerup", release);
   grip.addEventListener("pointercancel", release);
   grip.addEventListener("keydown", (e) => {
@@ -1498,6 +1510,21 @@ function playBubble(o) {
   if (o.source instanceof HTMLVideoElement) o.source.addEventListener("playing", wake);
   wake();
   return {
+    hand: {
+      centre: () => ({ x: x + o.size / 2, y: y + o.size / 2 }),
+      get flying() {
+        return coast !== null;
+      },
+      grab: (px, py) => {
+        if (!drag) grab(px, py, HAND);
+      },
+      move: (px, py) => {
+        if (drag?.id === HAND) moveTo(px, py);
+      },
+      release: () => {
+        if (drag?.id === HAND) letGo();
+      }
+    },
     cast(c) {
       config.stretch.enabled = c.stretch;
       config.throw.mode = c.helm;

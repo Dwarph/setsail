@@ -24,22 +24,28 @@ new ResizeObserver(fit).observe(screen);
 fit();
 
 // ---------- movable windows ----------
+// Desk units (752 wide), so the demo cursor and a visitor's pointer move a
+// window the same way.
 let top = 1;
+const raise = (win) => {
+  win.style.zIndex = String(++top);
+};
+const placeWin = (win, left, topPx) => {
+  // Keep a strip of the title bar on the desk, so a window can't be lost.
+  win.style.left = `${Math.min(Math.max(left, 60 - win.offsetWidth), DESK_W - 60)}px`;
+  win.style.top = `${Math.min(Math.max(topPx, 0), 488 - 22)}px`;
+};
 for (const win of desk.querySelectorAll('.win')) {
   let grab = null;
   win.addEventListener('pointerdown', (e) => {
     win.setPointerCapture(e.pointerId);
-    win.style.zIndex = String(++top);
+    raise(win);
     win.classList.add('held');
     grab = { id: e.pointerId, x: e.clientX, y: e.clientY, left: win.offsetLeft, top: win.offsetTop };
   });
   win.addEventListener('pointermove', (e) => {
     if (!grab || e.pointerId !== grab.id) return;
-    // Keep a strip of the title bar on the desk, so a window can't be lost.
-    const left = Math.min(Math.max(grab.left + (e.clientX - grab.x) / scale, 60 - win.offsetWidth), DESK_W - 60);
-    const topPx = Math.min(Math.max(grab.top + (e.clientY - grab.y) / scale, 0), 488 - 22);
-    win.style.left = `${left}px`;
-    win.style.top = `${topPx}px`;
+    placeWin(win, grab.left + (e.clientX - grab.x) / scale, grab.top + (e.clientY - grab.y) / scale);
   });
   const drop = (e) => {
     if (!grab || e.pointerId !== grab.id) return;
@@ -65,6 +71,7 @@ face.onload = () => {
     at: { x: 0.72, y: 0.36 },
   });
   curses(bubble);
+  demo(bubble.hand);
 };
 face.src = 'assets/bubble-face.jpg';
 
@@ -91,4 +98,164 @@ function curses(bubble) {
     });
   }
   cast();
+}
+
+// ---------- the demo cursor ----------
+// While nobody is playing, a pretend cursor shows what the playground does:
+// it drags a window, then picks up the bubble and throws it. It goes through
+// the same paths as a real pointer (placeWin, and the bubble's hand, which
+// runs the app's own drag and throw). Any real pointer or key in the
+// playground hands it over at once, and so does a mouse hovering over it;
+// the demo comes back IDLE_MS after the last touch or after the mouse
+// leaves. It doesn't run with reduced motion, or while the playground is off
+// screen.
+const IDLE_MS = 6000;
+
+function demo(hand) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const play = document.querySelector('.play');
+  const cursor = document.createElement('div');
+  cursor.className = 'demo-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML =
+    '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8.2-6.1 1.3 3.6 7.1-2.7 1.4-3.6-7.1L5 18.3z" fill="#fff" stroke="#1c1c1a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  screen.appendChild(cursor);
+
+  let run = 0; // bumps to cancel the loop in flight
+  let idle = 0;
+  let visible = false;
+  let holding = null; // what the cursor is holding, so a hand-over can drop it
+  let pos = { x: screen.clientWidth * 0.9, y: screen.clientHeight * 1.1 };
+
+  const show = (on) => cursor.classList.toggle('on', on);
+  const press = (on) => cursor.classList.toggle('down', on);
+  const put = (p) => {
+    pos = p;
+    cursor.style.transform = `translate(${p.x}px, ${p.y}px)`;
+  };
+  const frame = () => new Promise(requestAnimationFrame);
+  const wait = (ms, me) =>
+    new Promise((ok) => setTimeout(ok, ms)).then(() => {
+      if (me !== run) throw 'stopped';
+    });
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  // Glide to `to` over `ms`, calling `each` with every point on the way.
+  async function glide(to, ms, me, each, curve = ease) {
+    const from = pos;
+    const start = performance.now();
+    for (;;) {
+      await frame();
+      if (me !== run) throw 'stopped';
+      const t = Math.min(1, (performance.now() - start) / ms);
+      const k = curve(t);
+      put({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k });
+      each?.(pos);
+      if (t === 1) return;
+    }
+  }
+  const stagePt = (deskX, deskY) => ({ x: deskX * scale, y: deskY * scale });
+
+  async function loop(me) {
+    const wins = [...desk.querySelectorAll('.win')];
+    let turn = 0;
+    put({ x: screen.clientWidth * 0.92, y: screen.clientHeight * 1.05 });
+    show(true);
+    for (;;) {
+      // 1. Drag a window by its title bar, out and back on alternate turns.
+      const win = wins[turn % wins.length];
+      const grabAt = { x: win.offsetLeft + win.offsetWidth * 0.45, y: win.offsetTop + 11 };
+      await glide(stagePt(grabAt.x, grabAt.y), 900, me);
+      await wait(150, me);
+      press(true);
+      raise(win);
+      win.classList.add('held');
+      holding = () => win.classList.remove('held');
+      const left0 = win.offsetLeft;
+      const top0 = win.offsetTop;
+      const out = turn % 2 === 0 ? 1 : -1;
+      const dx = (win.classList.contains('doc') ? -70 : 60) * out;
+      const dy = 46 * out;
+      await glide(stagePt(grabAt.x + dx, grabAt.y + dy), 1100, me, () => {
+        placeWin(win, left0 + pos.x / scale - grabAt.x, top0 + pos.y / scale - grabAt.y);
+      });
+      win.classList.remove('held');
+      holding = null;
+      press(false);
+      await wait(500, me);
+
+      // 2. Pick up the bubble, wobble it about (jelly), then throw it.
+      const c = hand.centre();
+      await glide({ x: c.x, y: c.y + 6 }, 900, me);
+      await wait(150, me);
+      press(true);
+      hand.grab(pos.x, pos.y);
+      holding = () => hand.release();
+      const W = screen.clientWidth;
+      const H = screen.clientHeight;
+      // Carry it to a launch spot on the near side, wobbling on the way.
+      const right = pos.x > W / 2;
+      const launch = { x: right ? W * 0.66 : W * 0.34, y: H * (turn % 2 ? 0.32 : 0.62) };
+      await glide(launch, 1100, me, (p) => hand.move(p.x, p.y));
+      await wait(200, me);
+      // Wind up: draw back, away from where it's going...
+      const dir = { x: right ? -1 : 1, y: turn % 2 ? 0.55 : -0.55 };
+      await glide({ x: pos.x - dir.x * W * 0.07, y: pos.y - dir.y * W * 0.07 }, 380, me, (p) => hand.move(p.x, p.y), (t) => 1 - (1 - t) ** 3);
+      await wait(120, me);
+      // ...then let fly: a fast, straight flick across the desk, so the
+      // Cannonball carries it into the far wall and it bounces off.
+      const flick = { x: pos.x + dir.x * W * 0.3, y: pos.y + dir.y * W * 0.3 };
+      await glide(flick, 85, me, (p) => hand.move(p.x, p.y), (t) => t);
+      hand.release();
+      holding = null;
+      press(false);
+      await wait(400, me);
+      while (hand.flying) await wait(100, me);
+      await wait(1400, me);
+      turn++;
+    }
+  }
+
+  let hovering = false; // a mouse resting over the playground keeps it stopped
+  const start = () => {
+    if (!visible || document.hidden || hovering) return;
+    const me = ++run;
+    loop(me).catch(() => {});
+  };
+  const stop = () => {
+    run++;
+    holding?.();
+    holding = null;
+    press(false);
+    show(false);
+  };
+  const handOver = (ms = IDLE_MS) => {
+    stop();
+    clearTimeout(idle);
+    idle = setTimeout(start, ms);
+  };
+  for (const ev of ['pointerdown', 'pointermove', 'keydown', 'wheel']) {
+    play.addEventListener(ev, (e) => {
+      // A synthetic event or a mouse that only brushes past the edges of
+      // the section doesn't count; anything over the screen or the curses does.
+      if (e.isTrusted) handOver();
+    }, { passive: true });
+  }
+  play.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = true;
+    stop();
+    clearTimeout(idle);
+  });
+  play.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = false;
+    handOver();
+  });
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    // Coming into view starts it soon; only a visitor's own play earns the long wait.
+    if (visible) handOver(1200);
+    else stop();
+  }, { threshold: 0.4 }).observe(screen);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : handOver(1200)));
 }
