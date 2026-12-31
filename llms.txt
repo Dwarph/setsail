@@ -1,6 +1,6 @@
 # Set Sail
 
-> Set Sail is a delightful screen recorder for macOS and Windows, made by Pip Turner. Record your whole screen, a window or a region, with a webcam bubble you can throw, stretch and skim, plus microphone and system audio. There's no account, and recordings save straight to a folder on your own computer. It costs £PRICE once, with no subscription.
+> Set Sail is a delightful screen recorder for macOS and Windows, made by Pip Turner. Record your whole screen, a window or a region, with a webcam bubble you can throw, stretch and skim, plus microphone and system audio. There's no account, and recordings save straight to a folder on your own computer. It costs £19.99 once, with no subscription.
 
 - Records the whole screen, a single window, or a region you drag out
 - Webcam bubble you can move and resize during a recording, with a choice of shape, size, soft edge, shadow and background (blur, cut yourself out, or a colour, gradient, the sea or your own image)
@@ -18,7 +18,7 @@
 
 ## Questions
 
-- How much does it cost? £PRICE once, with no subscription. Get it from the Mac App Store or the Microsoft Store.
+- How much does it cost? £19.99 once, with no subscription. Get it from the Mac App Store or the Microsoft Store.
 - Do recordings get uploaded anywhere? No. They save to a folder on your computer and stay there, and there's no account.
 - Can it record system audio on a Mac? Yes, on macOS 13 Ventura or later. On Windows it works out of the box.
 - Who makes it? Pip Turner (https://pipturner.co.uk/).
