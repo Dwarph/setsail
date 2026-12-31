@@ -174,10 +174,6 @@ p { margin: 0 0 1em; }
 .three img { background: var(--powder-100); padding: 18px; margin-bottom: 18px; aspect-ratio: 1600 / 840; object-fit: contain; width: 100%; }
 .three p { color: var(--muted); font-size: 16px; }
 
-.does { padding: 48px 0 88px; }
-.ss-features { columns: 2 320px; column-gap: 48px; padding: 0; margin: 24px 0 0; list-style: none; }
-.ss-features li { break-inside: avoid; padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--sand-300); }
-.ss-features li::before { content: ''; position: absolute; left: 4px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: #2397dd; }
 
 /* ---------- privacy ---------- */
 .privacy { padding: 88px 0; background: var(--powder-50); }
