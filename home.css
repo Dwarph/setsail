@@ -216,3 +216,34 @@ p { margin: 0 0 1em; }
   .curse-sea::before { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* ---------- the store-launch switch (data-launch on <html>) ---------- */
+[data-launch="beta"] .if-store,
+[data-launch="store"] .if-beta { display: none !important; }
+.hero .if-beta { display: flex; justify-content: center; margin: 28px 0 22px; }
+.price .btn-dl.if-beta { display: inline-block; margin-top: 18px; }
+
+/* ---------- latest release row (written by changelog/build.mjs) ---------- */
+.latest { padding: 56px 24px 40px; }
+.latest a {
+  display: flex; align-items: center; gap: 18px;
+  max-width: 880px; margin: 0 auto; padding: 20px 24px;
+  background: #fff; border: 1px solid #e6e2d8;
+  color: inherit; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.latest a:hover { border-color: #2397dd; transform: translateY(-1px); }
+.latest a:focus-visible { outline: 3px solid #2397dd; outline-offset: 3px; }
+.latest .spark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #dcecf8; color: #1f6f9f; }
+.latest .spark svg { width: 22px; height: 22px; }
+.latest .what { flex: 1; min-width: 0; }
+.latest .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5f5f5c; }
+.latest .name { display: block; font-family: 'Outfit', system-ui, sans-serif; font-weight: 700; font-size: 20px; margin-top: 2px; }
+.latest .ver { font-weight: 500; color: #5f5f5c; font-size: 16px; }
+.latest .first { display: block; color: #5f5f5c; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.latest .go { flex: none; font-weight: 700; color: #1f6f9f; }
+@media (max-width: 600px) {
+  .latest a { flex-wrap: wrap; }
+  .latest .first { white-space: normal; }
+  .latest .go { width: 100%; }
+}

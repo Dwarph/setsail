@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- THE STORE-LAUNCH SWITCH. "beta" shows the beta signup form; change it
+     to "store" on launch day to show the store buttons and pricing instead.
+     Everything that differs is marked class="if-beta" or class="if-store". -->
+<html lang="en" data-launch="beta">
 
 <head>
   <meta charset="utf-8">
@@ -28,6 +31,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
 
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="signup.css">
   <title>Set Sail - a delightful screen recorder for Mac and Windows</title>
 
   <script type="application/ld+json">
@@ -195,7 +199,8 @@
         <a href="#pricing">Pricing</a>
         <a href="support/">Support</a>
       </nav>
-      <a class="btn-dl" href="#get">Download</a>
+      <a class="btn-dl if-store" href="#get">Download</a>
+      <a class="btn-dl if-beta" href="#get">Join the beta</a>
     </div>
   </header>
 
@@ -205,7 +210,42 @@
         <img class="icon" src="assets/icon.svg" alt="" width="120" height="120">
         <h1>Set Sail</h1>
         <p class="sub">An effortless screen recorder for Mac and Windows that’s fun to use.</p>
-      <div class="badges">
+      <div class="if-beta">
+        <form class="ss-signup" id="signupForm" novalidate>
+        <div class="ss-chips" role="group" aria-label="Which platform are you hoping to use Set Sail on?">
+          <button type="button" class="ss-chip" data-platform="macOS" aria-pressed="false">
+            <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/>
+              <path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/>
+            </svg>
+            macOS
+          </button>
+          <button type="button" class="ss-chip" data-platform="Windows" aria-pressed="false">
+            <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.2"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.2"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.2"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.2"/>
+            </svg>
+            Windows
+          </button>
+        </div>
+        <input type="hidden" name="platforms" id="platformsField">
+        <div class="ss-hp" aria-hidden="true">
+          <label for="ssWebsite">Website</label>
+          <input type="text" name="website" id="ssWebsite" tabindex="-1" autocomplete="off">
+        </div>
+  
+        <div class="ss-field-group">
+          <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+          <span class="ss-btn-wrap">
+            <button type="submit" class="ss-btn" disabled>Join the beta</button>
+            <div class="ss-btn-tooltip" role="tooltip" aria-hidden="true">Select your platform and enter your email address</div>
+          </span>
+        </div>
+      </form>
+      </div>
+      <div class="badges if-store">
         <!-- TODO at launch: the two store links, and Apple's own Mac App Store badge in place of this stand-in. -->
         <a class="badge mas" href="#" data-store="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/><path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/></svg><span><small>Download on the</small><b>Mac App Store</b></span></a>
         <a class="badge" href="#" data-store="windows"><img src="assets/badge-microsoft.svg" alt="Get it from Microsoft" width="161" height="44"></a>
@@ -324,8 +364,10 @@
         <p>No subscription, no account, no upsell.</p>
         <div class="card">
           <div class="amount">£19.99</div>
-          <p>Every feature, on your Mac or your PC, with updates included.</p>
-        <div class="badges">
+          <p class="if-store">Every feature, on your Mac or your PC, with updates included.</p>
+          <p class="if-beta">That’s the price when Set Sail reaches the Mac App Store and the Microsoft Store. Join the beta to try it before then.</p>
+        <a class="btn-dl if-beta" href="#get">Join the beta</a>
+        <div class="badges if-store">
         <!-- TODO at launch: the two store links, and Apple's own Mac App Store badge in place of this stand-in. -->
         <a class="badge mas" href="#" data-store="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/><path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/></svg><span><small>Download on the</small><b>Mac App Store</b></span></a>
         <a class="badge" href="#" data-store="windows"><img src="assets/badge-microsoft.svg" alt="Get it from Microsoft" width="161" height="44"></a>
@@ -370,6 +412,20 @@
     </div>
       </div>
     </section>
+    <!-- Rewritten by changelog/build.mjs from changelog.md: don't edit by hand. -->
+    <!-- latest-release:start -->
+    <section class="latest" aria-label="Latest release">
+      <a href="changelog/#v0-21-0">
+        <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+        <span class="what">
+          <span class="kicker">Latest release · <time datetime="2026-12-31">31 December 2026</time></span>
+          <span class="name">Back on Watch <span class="ver">v0.21.0</span></span>
+          <span class="first">The Colour background starts as a soft powder-blue glow</span>
+        </span>
+        <span class="go">See what’s new →</span>
+      </a>
+    </section>
+    <!-- latest-release:end -->
   </main>
 
   <footer class="foot">
@@ -381,6 +437,7 @@
     </div>
   </footer>
 
+  <script src="setsail-signup.js" defer></script>
   <script type="module" src="home.js"></script>
 </body>
 

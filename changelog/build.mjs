@@ -383,6 +383,47 @@ ${sections}
 `;
 }
 
+/* The homepage's "Latest release" row --------------------------------------
+ * The homepage (../index.html) carries a row near the bottom linking here,
+ * naming the newest release. It sits between two marker comments, and every
+ * build rewrites what's between them, so a new release reaches the homepage
+ * in the same run that reaches this page. */
+const HOME_PATH = path.join(here, '..', 'index.html');
+const LATEST_RE = /(<!-- latest-release:start -->)[\s\S]*?(<!-- latest-release:end -->)/;
+
+function renderLatestRow(release) {
+  const first = release.entries[0];
+  const iso = isoDate(release.date);
+  const when = iso ? `<time datetime="${iso}">${escapeHtml(release.date)}</time>` : escapeHtml(release.date);
+  return `<section class="latest" aria-label="Latest release">
+      <a href="changelog/#${anchorFor(release.version)}">
+        <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+        <span class="what">
+          <span class="kicker">Latest release · ${when}</span>
+          <span class="name">${escapeHtml(release.title)} <span class="ver">v${release.version}</span></span>
+          ${first ? `<span class="first">${inline(first.text).replace(/<a [^>]*>|<\/a>/g, '')}</span>` : ''}
+        </span>
+        <span class="go">See what’s new →</span>
+      </a>
+    </section>`;
+}
+
+function writeLatestRow(release) {
+  let home;
+  try {
+    home = readFileSync(HOME_PATH, 'utf8');
+  } catch {
+    return;
+  }
+  if (!LATEST_RE.test(home)) {
+    console.warn(`  No latest-release markers in ${HOME_PATH}; homepage row not updated.`);
+    return;
+  }
+  const next = home.replace(LATEST_RE, `$1\n    ${renderLatestRow(release)}\n    $2`);
+  if (next !== home) writeFileSync(HOME_PATH, next);
+  console.log(`  Homepage's latest release row: ${release.title} (v${release.version}).`);
+}
+
 /* Main ------------------------------------------------------------------- */
 
 const md = readFileSync(MARKDOWN_PATH, 'utf8').replace(/\r\n?/g, '\n');
@@ -417,6 +458,7 @@ if (bad.length) {
 }
 
 writeFileSync(OUT_PATH, renderPage(parsed));
+writeLatestRow(parsed.releases[0]);
 writeFileSync(FEED_PATH, renderFeed(parsed.releases));
 
 const entryCount = parsed.releases.reduce((n, r) => n + r.entries.length, 0);
