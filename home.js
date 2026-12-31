@@ -192,12 +192,19 @@ function demo(hand) {
       holding = () => hand.release();
       const W = screen.clientWidth;
       const H = screen.clientHeight;
-      const toward = { x: pos.x < W / 2 ? W * 0.62 : W * 0.38, y: H * 0.5 };
-      await glide(toward, 1300, me, (p) => hand.move(p.x, p.y));
-      await wait(250, me);
-      // A quick flick, fast enough for the Cannonball to take it.
-      const flick = { x: pos.x + (pos.x < W / 2 ? -1 : 1) * W * 0.16, y: pos.y - H * 0.12 };
-      await glide(flick, 110, me, (p) => hand.move(p.x, p.y), (t) => t);
+      // Carry it to a launch spot on the near side, wobbling on the way.
+      const right = pos.x > W / 2;
+      const launch = { x: right ? W * 0.66 : W * 0.34, y: H * (turn % 2 ? 0.32 : 0.62) };
+      await glide(launch, 1100, me, (p) => hand.move(p.x, p.y));
+      await wait(200, me);
+      // Wind up: draw back, away from where it's going...
+      const dir = { x: right ? -1 : 1, y: turn % 2 ? 0.55 : -0.55 };
+      await glide({ x: pos.x - dir.x * W * 0.07, y: pos.y - dir.y * W * 0.07 }, 380, me, (p) => hand.move(p.x, p.y), (t) => 1 - (1 - t) ** 3);
+      await wait(120, me);
+      // ...then let fly: a fast, straight flick across the desk, so the
+      // Cannonball carries it into the far wall and it bounces off.
+      const flick = { x: pos.x + dir.x * W * 0.3, y: pos.y + dir.y * W * 0.3 };
+      await glide(flick, 85, me, (p) => hand.move(p.x, p.y), (t) => t);
       hand.release();
       holding = null;
       press(false);
