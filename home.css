@@ -84,9 +84,6 @@ p { margin: 0 0 1em; }
 .mas svg { width: 26px; height: 26px; }
 .mas small { display: block; font: 400 11px/1.1 var(--font-body); }
 .mas b { display: block; font: 600 19px/1.15 var(--font-body); letter-spacing: -0.2px; }
-.whats-new { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--powder-100); color: var(--ink); font: 700 16px var(--font-body); text-decoration: none; }
-.whats-new:hover { background: var(--powder-300); }
-.whats-new svg { width: 18px; height: 18px; color: var(--powder-700); }
 
 /* ---------- the playground: a desktop at sea, and the curses ---------- */
 .play { background: #1d6b86 url('assets/ocean.webp') center / 1440px auto; margin-top: 32px; }
@@ -187,8 +184,10 @@ p { margin: 0 0 1em; }
 .maker .col { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 960px; }
 .maker img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-panel); }
 .maker p { font-size: 18px; }
-.btn-line { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font: 700 16px var(--font-body); text-decoration: none; }
-.btn-line:hover { background: var(--ink); color: var(--cream); }
+.btn-line { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #ff8ca8; color: #2a1018; font: 700 17px 'Outfit', system-ui, sans-serif; text-decoration: none; box-shadow: 0 4px 12px rgb(255 140 168 / .35); transition: background .15s, transform .15s; }
+/* Pip pink (#ff8ca8), from pipturner.co.uk's --highlight-pip, with its yellow focus ring. */
+.btn-line:hover { background: #ffb3c5; transform: translateY(-1px); }
+.btn-line:focus-visible { outline: 3px solid #ffc405; outline-offset: 3px; }
 @media (max-width: 700px) { .maker .col { grid-template-columns: minmax(0, 1fr); justify-items: start; } .maker img { width: 150px; height: 150px; } }
 
 /* ---------- price ---------- */
