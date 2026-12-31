@@ -175,9 +175,14 @@ p { margin: 0 0 1em; }
 .three p { color: var(--muted); font-size: 16px; }
 
 .does { padding: 48px 0 88px; }
-.ss-features { columns: 2 320px; column-gap: 48px; padding: 0; margin: 24px 0 0; list-style: none; }
-.ss-features li { break-inside: avoid; padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--sand-300); }
-.ss-features li::before { content: ''; position: absolute; left: 4px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: #2397dd; }
+.ss-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 0; margin: 24px 0 0; list-style: none; }
+.ss-features li { padding: 12px 14px 12px 32px; position: relative; background: #fff; border: 1px solid var(--sand-300); font-weight: 600; line-height: 1.3; }
+.ss-features li::before { content: ''; position: absolute; left: 13px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: #2397dd; }
+@media (max-width: 600px) {
+  .ss-features { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ss-features li { font-size: 14px; padding: 10px 10px 10px 26px; }
+  .ss-features li::before { left: 10px; top: 16px; width: 8px; height: 8px; }
+}
 
 /* ---------- privacy ---------- */
 .privacy { padding: 88px 0; background: var(--powder-50); }
