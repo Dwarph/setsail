@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- THE STORE-LAUNCH SWITCH. "beta" shows the beta signup form; change it
+     to "store" on launch day to show the store buttons and pricing instead.
+     Everything that differs is marked class="if-beta" or class="if-store". -->
+<html lang="en" data-launch="beta">
 
 <head>
   <meta charset="utf-8">
@@ -22,12 +25,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Nunito+Sans:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
 
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="apple-touch-icon" href="assets/icon.png">
 
-  <link rel="stylesheet" href="setsail.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="signup.css">
   <title>Set Sail - a delightful screen recorder for Mac and Windows</title>
 
   <script type="application/ld+json">
@@ -99,7 +103,7 @@
           {
             "@type": "Question",
             "name": "How much does Set Sail cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "£19.99 once, with no subscription. Get it from the Mac App Store or the Microsoft Store." }
+            "acceptedAnswer": { "@type": "Answer", "text": "£19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches." }
           },
           {
             "@type": "Question",
@@ -153,67 +157,166 @@
   </script>
 </head>
 
-<body class="ss-landing">
-  <div class="ss-sea" aria-hidden="true"></div>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="icon-curse-jelly" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11a8 8 0 0 1 16 0Z" fill="currentColor" fill-opacity=".18" />
+        <path d="M8 11v6.5M12 11v9M16 11v6.5" />
+        <g fill="currentColor" stroke="none"><circle cx="8" cy="18.6" r="1.4" /><circle cx="12" cy="21.1" r="1.4" /><circle cx="16" cy="18.6" r="1.4" /></g>
+      </symbol>
+      <symbol id="icon-curse-cannon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="15" cy="12" r="6.5" fill="currentColor" fill-opacity=".18" />
+        <path d="M12.5 9.2a3.2 3.2 0 0 1 2.8-1.3" />
+        <path d="M2 9h5M1.5 12h5.5M3 15h4" />
+      </symbol>
+      <symbol id="icon-curse-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="4.6" r="2.1" fill="currentColor" fill-opacity=".18" />
+        <path d="M12 6.7V21M8 9.8h8" />
+        <path d="M4.5 13.5Q5 20.5 12 21q7-.5 7.5-7.5" />
+        <path d="M3 15.2 4.5 13.5l1.9 1.2M21 15.2l-1.5-1.7-1.9 1.2" />
+      </symbol>
+      <symbol id="icon-curse-helm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="6.3" fill="currentColor" fill-opacity=".18" />
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" />
+        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" />
+      </symbol>
+    </defs>
+  </svg>
 
-  <main class="ss-main">
-  <div class="ss-fold">
-  <section class="ss-hero">
-    <svg class="ss-mark" viewBox="0 0 128 128" width="56" height="56" role="img" aria-label="Set Sail">
-      <defs><clipPath id="ss-clip"><rect x="22" y="-11" width="106" height="134" rx="53" /></clipPath></defs>
+  <header class="nav">
+    <div class="col">
+      <a class="brand" href="./"><svg viewBox="0 0 128 128" aria-hidden="true">
+      <defs><clipPath id="nav-clip"><rect x="22" y="-11" width="106" height="134" rx="53" /></clipPath></defs>
       <circle cx="64" cy="64" r="51.83" fill="#372C09" />
-      <g clip-path="url(#ss-clip)">
+      <g clip-path="url(#nav-clip)">
         <path d="M20.9178 98.1501C38.1476 78.6284 58.2814 53.3357 60.2346 12.0816C60.3562 9.51319 63.4028 8.16243 65.2447 9.95652C98.4063 42.2571 92.4024 77.6525 89.3727 99.9166C89.1975 101.204 88.2149 102.238 86.9375 102.476C63.3015 106.875 52.0229 108.497 22.6036 103.066C20.3208 102.644 19.3816 99.8905 20.9178 98.1501Z" fill="#EDE8CC" />
       </g>
       <path d="M65.9688 86.6969C47.2937 84.8465 47.9105 78.6782 27.5554 78.6782C27.5554 78.6782 17.4137 78.6782 6.65336 86.6969C10.6432 94.5211 14.8112 100.318 24.4861 108.566C37.9217 118.836 48.9865 122.617 65.9688 122.215C81.9223 121.836 94.9729 115.5 104.482 107.82C109.332 104.476 120.484 91.7349 123.218 82.451C115.644 78.6782 109.593 78.6782 109.593 78.6782C91.8432 76.4595 85.5368 88.6359 65.9688 86.6969Z" fill="#2397DD" />
-    </svg>
+    </svg>Set Sail</a>
+      <nav class="links" aria-label="Site">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="support/">Support</a>
+      </nav>
+      <a class="btn-dl if-store" href="#get">Download</a>
+      <a class="btn-dl if-beta" href="#get">Join the beta</a>
+    </div>
+  </header>
 
-    <h1 class="ss-title">Set Sail</h1>
-    <p class="ss-lead">A delightful screen recorder for macOS and Windows.</p>
-
-    <form class="ss-signup" id="signupForm" novalidate>
-      <div class="ss-chips" role="group" aria-label="Which platform are you hoping to use Set Sail on?">
-        <button type="button" class="ss-chip" data-platform="macOS" aria-pressed="false">
-          <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/>
-            <path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/>
-          </svg>
-          macOS
-        </button>
-        <button type="button" class="ss-chip" data-platform="Windows" aria-pressed="false">
-          <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="3" y="3" width="8" height="8" rx="1.2"/>
-            <rect x="13" y="3" width="8" height="8" rx="1.2"/>
-            <rect x="3" y="13" width="8" height="8" rx="1.2"/>
-            <rect x="13" y="13" width="8" height="8" rx="1.2"/>
-          </svg>
-          Windows
-        </button>
+  <main>
+    <section class="hero" id="get">
+      <div class="col">
+        <img class="icon" src="assets/icon.svg" alt="" width="120" height="120">
+        <h1>Set Sail</h1>
+        <p class="sub">An effortless screen recorder for Mac and Windows that’s fun to use.</p>
+      <div class="if-beta">
+        <form class="ss-signup" id="signupForm" novalidate>
+        <div class="ss-chips" role="group" aria-label="Which platform are you hoping to use Set Sail on?">
+          <button type="button" class="ss-chip" data-platform="macOS" aria-pressed="false">
+            <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/>
+              <path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/>
+            </svg>
+            macOS
+          </button>
+          <button type="button" class="ss-chip" data-platform="Windows" aria-pressed="false">
+            <svg class="ss-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.2"/>
+              <rect x="13" y="3" width="8" height="8" rx="1.2"/>
+              <rect x="3" y="13" width="8" height="8" rx="1.2"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.2"/>
+            </svg>
+            Windows
+          </button>
+        </div>
+        <input type="hidden" name="platforms" id="platformsField">
+        <div class="ss-hp" aria-hidden="true">
+          <label for="ssWebsite">Website</label>
+          <input type="text" name="website" id="ssWebsite" tabindex="-1" autocomplete="off">
+        </div>
+  
+        <div class="ss-field-group">
+          <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+          <span class="ss-btn-wrap">
+            <button type="submit" class="ss-btn" disabled>Join the beta</button>
+            <div class="ss-btn-tooltip" role="tooltip" aria-hidden="true">Select your platform and enter your email address</div>
+          </span>
+        </div>
+      </form>
       </div>
-      <input type="hidden" name="platforms" id="platformsField">
-      <div class="ss-hp" aria-hidden="true">
-        <label for="ssWebsite">Website</label>
-        <input type="text" name="website" id="ssWebsite" tabindex="-1" autocomplete="off">
+      <div class="badges if-store">
+        <!-- TODO at launch: the two store links, and Apple's own Mac App Store badge in place of this stand-in. -->
+        <a class="badge mas" href="#" data-store="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/><path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/></svg><span><small>Download on the</small><b>Mac App Store</b></span></a>
+        <a class="badge" href="#" data-store="windows"><img src="assets/badge-microsoft.svg" alt="Get it from Microsoft" width="161" height="44"></a>
       </div>
-
-      <div class="ss-field-group">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
-        <span class="ss-btn-wrap">
-          <button type="submit" class="ss-btn" disabled>Join the beta</button>
-          <div class="ss-btn-tooltip" role="tooltip" aria-hidden="true">Select your platform and enter your email address</div>
-        </span>
+        <a class="whats-new" href="changelog/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>What’s new?</a>
       </div>
-    </form>
-  </section>
-  </div>
+    </section>
 
-  <!-- Below the fold, a second plate on the same water. Written to be quoted:
-       each answer leads with its one-line answer, so a search result or an AI
-       answer can lift the first sentence and still be right. Keep the FAQ here
-       in step with the FAQPage JSON-LD in <head>. -->
-  <section class="ss-hero ss-more" aria-labelledby="ssWhatHeading">
-    <h2 class="ss-more-title" id="ssWhatHeading">What it does</h2>
-    <ul class="ss-features">
+    <!-- The playground: the store shots' desktop with the camera bubble on it,
+         run by the app's own bubble code (assets/bubble-play.js), and the Sea
+         Witch's Curses to cast on it. The windows can be dragged too. -->
+    <section class="play" aria-labelledby="playHeading">
+      <h2 class="visually-hidden" id="playHeading">Try the camera bubble</h2>
+      <div class="col">
+        <div>
+          <div class="screen" id="screen" data-os="mac">
+            <div class="desk" id="desk">
+              <div class="win doc" style="left:60px;top:50px;width:380px;height:320px"><div class="bar"><i></i><i></i><i></i></div><div class="lines"><span style="width:120px"></span><span style="width:173px"></span><span style="width:226px"></span><span style="width:279px"></span><span style="width:152px"></span><span style="width:205px"></span><span style="width:258px"></span><span style="width:131px"></span><span style="width:184px"></span></div></div>
+              <div class="win code" style="left:330px;top:140px;width:360px;height:270px"><div class="bar"><i></i><i></i><i></i></div><div class="lines"><span style="width:120px"></span><span style="width:191px"></span><span style="width:262px"></span><span style="width:153px"></span><span style="width:224px"></span><span style="width:295px"></span><span style="width:186px"></span></div></div>
+            </div>
+          </div>
+          <p class="play-hint">Drag the bubble, or the windows. Then cast a curse.</p>
+        </div>
+
+        <section class="curses" aria-labelledby="cursesHeading">
+          <div class="curse-title"><h2 id="cursesHeading">Sea Witch’s Curses</h2><p>Cast at your own risk</p></div>
+          <div class="curse-sea" aria-hidden="true"></div>
+          <div class="curse-body">
+            <label class="curse on" id="curseJelly">
+              <span class="sigil"><svg><use href="#icon-curse-jelly"/></svg></span>
+              <span><span class="curse-name">Curse of the Jellyfish</span><span class="hint">Turns your camera to jelly</span></span>
+              <input type="checkbox" class="switch" id="jellySwitch" checked>
+            </label>
+            <div class="helm" role="radiogroup" aria-labelledby="helmName">
+              <div class="helm-head">
+                <span class="sigil"><svg><use href="#icon-curse-helm"/></svg></span>
+                <span><span class="curse-name" id="helmName">Curses of the Helm</span><span class="hint">Only one may take the helm.</span></span>
+              </div>
+              <div class="helm-picks">
+                <button type="button" class="helm-pick" role="radio" aria-checked="false" data-helm="anchor">
+                  <span class="sigil"><svg><use href="#icon-curse-anchor"/></svg></span>
+                  <span><span class="helm-pick-name">Curse of the Anchor</span><span class="helm-pick-hint">Your camera stays where you drop it.</span></span>
+                  <span class="helm-pick-mark" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="helm-pick on" role="radio" aria-checked="true" data-helm="cannonball">
+                  <span class="sigil"><svg><use href="#icon-curse-cannon"/></svg></span>
+                  <span><span class="helm-pick-name">Curse of the Cannonball</span><span class="helm-pick-hint">Fling your camera like a cannonball.</span></span>
+                  <span class="helm-pick-mark" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <p class="curse-more">The Skimming Stone and the Barnacle are waiting in the app.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="three" id="features">
+      <div><img src="assets/shot-2.webp" alt="Set Sail recording a dragged-out area of the screen, with the camera bubble on top" width="1600" height="833" loading="lazy"><h3>Record your screen, a window or an area</h3><p>Pick the whole screen, one window, or drag out just the bit you need. Your mic and your computer’s own sound come along, each on or off whenever you like.</p></div>
+      <div><img src="assets/shot-4.webp" alt="The camera filling the recording in front of a soft blue gradient" width="1600" height="842" loading="lazy"><h3>Spotlight puts you centre stage</h3><p>One press and your camera fills the recording, in front of a colour, a gradient, the sea or your own picture. Press again to hand the screen back.</p></div>
+      <div><img src="assets/shot-6.webp" alt="A finished take being dragged from Set Sail into a chat" width="1600" height="833" loading="lazy"><h3>Land ahoy! Drag your take into any chat</h3><p>Stop, and your recording is an MP4 file, ready. Drag it straight from Set Sail into a message, an email or an editor.</p></div>
+    </div>
+
+    <!-- Written to be quoted: each line and answer stands on its own, so a
+         search result or an AI answer can lift it and still be right. Keep
+         "What it does" in step with featureList, and the questions with the
+         FAQPage JSON-LD in <head> (node check-seo.mjs). -->
+    <section class="does" aria-labelledby="ssWhatHeading">
+      <div class="col">
+        <h2 id="ssWhatHeading">What it does</h2>
+        <ul class="ss-features">
       <li>Records your whole screen, one window, or a bit you drag out.</li>
       <li>Puts your webcam in a bubble on top, which you can move and resize mid-take.</li>
       <li>Can cut you out from your room, or swap it for a colour, a gradient, the sea or your own picture.</li>
@@ -225,11 +328,60 @@
       <li>Levels every take to a standard loudness, so nobody reaches for the volume.</li>
       <li>Keeps its own windows out of the shot.</li>
     </ul>
+      </div>
+    </section>
 
-    <h2 class="ss-more-title" id="ssFaqHeading">Questions</h2>
-    <div class="ss-faq">
+    <section class="privacy" aria-labelledby="privacyHeading">
+      <div class="col">
+        <div>
+          <h2 id="privacyHeading">Your recordings stay on your computer</h2>
+          <p>Set Sail has no cloud and no account. What you record is saved as an ordinary file, in your Movies or Videos folder, and goes nowhere unless you send it.</p>
+          <a href="privacypolicy/">Read the privacy policy</a>
+        </div>
+        <ul>
+          <li>Never uploaded, never seen by anyone but you.</li>
+          <li>Transcripts made on your own machine.</li>
+          <li>Crash reports and usage stats are off unless you switch them on.</li>
+          <li>Works with the Wi-Fi off.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="maker" aria-labelledby="makerHeading">
+      <div class="col">
+        <img src="assets/pip.jpg" alt="Pip Turner, smiling" width="372" height="372" loading="lazy">
+        <div>
+          <h2 id="makerHeading">Made by Pip</h2>
+          <p>I’m Pip Turner. I made Set Sail because recording my screen should feel like setting off on an adventure, not filling in a form. It’s just me, so every message reaches the person who built it.</p>
+          <a class="btn-line" href="https://pipturner.co.uk/">Visit pipturner.co.uk</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="price" id="pricing" aria-labelledby="priceHeading">
+      <div class="col">
+        <h2 id="priceHeading">One price. Pay once.</h2>
+        <p>No subscription, no account, no upsell.</p>
+        <div class="card">
+          <div class="amount">£19.99</div>
+          <p class="if-store">Every feature, on your Mac or your PC, with updates included.</p>
+          <p class="if-beta">That’s the price when Set Sail reaches the Mac App Store and the Microsoft Store. Join the beta to try it before then.</p>
+        <a class="btn-dl if-beta" href="#get">Join the beta</a>
+        <div class="badges if-store">
+        <!-- TODO at launch: the two store links, and Apple's own Mac App Store badge in place of this stand-in. -->
+        <a class="badge mas" href="#" data-store="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 8.3c1.5-.1 2.7.8 3.5 2.2-2 1.1-1.7 4 .3 4.9-.5 1.6-1.3 3.2-2.5 4.4-.9.9-1.8.6-2.7.2-1-.4-1.9-.4-2.8 0-1 .4-1.8.7-2.7-.2-2.2-2.1-3.4-6.1-2-8.9.8-1.6 2.3-2.5 3.9-2.5.9 0 1.8.4 2.4.4.6 0 1.7-.5 2.6-.5z"/><path d="M14.4 6.7c-.3-1.3.5-2.6 1.8-3.1.2 1.4-.6 2.7-1.8 3.1z"/></svg><span><small>Download on the</small><b>Mac App Store</b></span></a>
+        <a class="badge" href="#" data-store="windows"><img src="assets/badge-microsoft.svg" alt="Get it from Microsoft" width="161" height="44"></a>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="ssFaqHeading">
+      <div class="col">
+        <h2 id="ssFaqHeading">Questions</h2>
+        <div class="ss-faq">
       <h3>How much does it cost?</h3>
-      <p>£19.99 once, with no subscription. Get it from the Mac App Store or the Microsoft Store.</p>
+      <p>£19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches.</p>
 
       <h3>Do my recordings get uploaded anywhere?</h3>
       <p>No. Recordings save straight to a folder on your computer and stay there. There's no account to make. Crash reports and usage stats are off unless you choose to turn them on, and the <a href="privacypolicy/">privacy policy</a> says exactly what they contain.</p>
@@ -258,16 +410,35 @@
       <h3>Who makes it?</h3>
       <p>Set Sail is made by <a href="https://pipturner.co.uk/">Pip Turner</a>!</p>
     </div>
-  </section>
+      </div>
+    </section>
+    <!-- Rewritten by changelog/build.mjs from changelog.md: don't edit by hand. -->
+    <!-- latest-release:start -->
+    <section class="latest" aria-label="Latest release">
+      <a href="changelog/#v0-21-0">
+        <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
+        <span class="what">
+          <span class="kicker">Latest release · <time datetime="2026-12-31">31 December 2026</time></span>
+          <span class="name">Back on Watch <span class="ver">v0.21.0</span></span>
+          <span class="first">The Colour background starts as a soft powder-blue glow</span>
+        </span>
+        <span class="go">See what’s new →</span>
+      </a>
+    </section>
+    <!-- latest-release:end -->
   </main>
 
-  <footer class="ss-foot">
-    <a class="ss-link" href="changelog/">Changelog</a>
-    <a class="ss-link" href="privacypolicy/">Privacy policy</a>
-    <a class="ss-link" href="support/">Support</a>
+  <footer class="foot">
+    <div class="col">
+      <span>Set Sail, made by <a href="https://pipturner.co.uk/">Pip Turner</a></span>
+      <a href="changelog/">Changelog</a>
+      <a href="support/">Support</a>
+      <a href="privacypolicy/">Privacy policy</a>
+    </div>
   </footer>
 
-  <script src="setsail-signup.js"></script>
+  <script src="setsail-signup.js" defer></script>
+  <script type="module" src="home.js"></script>
 </body>
 
 </html>

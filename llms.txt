@@ -18,14 +18,14 @@
 
 ## Questions
 
-- How much does it cost? £19.99 once, with no subscription. Get it from the Mac App Store or the Microsoft Store.
+- How much does it cost? £19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches.
 - Do recordings get uploaded anywhere? No. They save to a folder on your computer and stay there, and there's no account.
 - Can it record system audio on a Mac? Yes, on macOS 13 Ventura or later. On Windows it works out of the box.
 - Who makes it? Pip Turner (https://pipturner.co.uk/).
 
 ## Pages
 
-- [Set Sail](https://setsail.video/): what it does, common questions, and the beta signup
+- [Set Sail](https://setsail.video/): what it does, common questions, the price and where to get it
 - [Changelog](https://setsail.video/changelog/): every release, newest first, with dates
 - [Changelog as Markdown](https://setsail.video/changelog/changelog.md): the same releases in plain Markdown
 - [Release feed](https://setsail.video/changelog/feed.xml): an Atom feed of every release
