@@ -50,7 +50,7 @@ jobs:
           # foo.html       -> BASE/foo.html
           # A stylesheet or script change counts as a change to the landing
           # page, since that's where nearly all of them show up.
-          changed=$(git diff --name-only "$SHA~1" "$SHA" || true)
+          changed=$(git diff --name-only "$SHA~1" "$SHA" -- . ':!scripts' || true)
           urls=$(
             for f in $changed; do
               case "$f" in
