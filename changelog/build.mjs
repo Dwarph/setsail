@@ -317,7 +317,7 @@ function renderPage({ h1, lead, releases }) {
   const sections = releases.map(renderRelease).join('\n\n');
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
   <meta charset="utf-8">

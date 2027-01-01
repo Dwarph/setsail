@@ -1,6 +1,6 @@
 # Set Sail
 
-> Set Sail is a delightful screen recorder for macOS and Windows, made by Pip Turner. Record your whole screen, a window or a region, with a webcam bubble you can throw, stretch and skim, plus microphone and system audio. There's no account, and recordings save straight to a folder on your own computer. It costs £19.99 once, with no subscription.
+> Set Sail is a delightful screen recorder for macOS and Windows, made by Pip Turner. Record your whole screen, a window or a region, with a webcam bubble you can throw, stretch and skim, plus microphone and system audio. There's no account, and recordings save straight to a folder on your own computer. It's free while in beta, and £19.99 once, with no subscription, when it launches on the Mac App Store and the Microsoft Store.
 
 - Records the whole screen, a single window, or a region you drag out
 - Webcam bubble you can move and resize during a recording, with a choice of shape, size, soft edge, shadow and background (blur, cut yourself out, or a colour, gradient, the sea or your own image)
@@ -18,14 +18,16 @@
 
 ## Questions
 
-- How much does it cost? £19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches.
+- How much does it cost? It's free while in beta. When it launches on the Mac App Store and the Microsoft Store, it's £19.99 once, with no subscription.
+- Can it blur or remove my webcam background? Yes. The webcam bubble can blur your background, cut you out of it, or put you in front of a colour, a gradient, the sea or your own image.
+- Does Set Sail show up in its own recordings? No. Its own windows, including the pause and stop controls, stay out of the recording unless you choose to show them. The webcam bubble still shows.
 - Do recordings get uploaded anywhere? No. They save to a folder on your computer and stay there, and there's no account.
 - Can it record system audio on a Mac? Yes, on macOS 13 Ventura or later. On Windows it works out of the box.
 - Who makes it? Pip Turner (https://pipturner.co.uk/).
 
 ## Pages
 
-- [Set Sail](https://setsail.video/): what it does, common questions, the price and where to get it
+- [Set Sail](https://setsail.video/): what it does, a playable webcam bubble, common questions, the price and where to get it
 - [Changelog](https://setsail.video/changelog/): every release, newest first, with dates
 - [Changelog as Markdown](https://setsail.video/changelog/changelog.md): the same releases in plain Markdown
 - [Release feed](https://setsail.video/changelog/feed.xml): an Atom feed of every release
