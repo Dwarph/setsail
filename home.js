@@ -151,6 +151,9 @@ function demo(hand) {
     const s = screen.getBoundingClientRect();
     const c = col.getBoundingClientRect();
     cursor.style.transform = `translate(${p.x + s.left - c.left}px, ${p.y + s.top - c.top}px)`;
+    // The Barnacle clings to every pointer, the pretend one included: wherever
+    // the cursor goes (a window's title bar, the curses panel), it tows.
+    if (helmNow === 'barnacle') hand.move(p.x, p.y);
   };
   const frame = () => new Promise(requestAnimationFrame);
   const wait = (ms, me) =>
