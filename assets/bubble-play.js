@@ -2241,7 +2241,7 @@ function playBubble(o) {
       cy: y + o.size / 2,
       scale,
       // A canvas is drawn already square and unmirrored; a video is cropped and mirrored by DiscGl, as the camera is.
-      source: { image: o.source, cropped: !(o.source instanceof HTMLVideoElement) }
+      source: { image: o.source, cropped: o.cropped ?? !(o.source instanceof HTMLVideoElement) }
     });
     grip.style.transform = `translate(${x}px, ${y}px)`;
     grip.style.width = grip.style.height = `${o.size}px`;
