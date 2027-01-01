@@ -112,15 +112,17 @@ function curses(bubble) {
 
 // ---------- the demo cursor ----------
 // While nobody is playing, a pretend cursor shows what the playground does:
-// it drags a window, then does what the helm's curse does: throws the
-// bubble, skims it, or walks off with it on the Barnacle's leash. It goes through
-// the same paths as a real pointer (placeWin, and the bubble's hand, which
+// it drags a window, casts the next curse at the helm, then does what that
+// curse does: throws the bubble, skims it, or walks off with it on the
+// Barnacle's leash. It goes through the same paths as a real pointer (placeWin, and the bubble's hand, which
 // runs the app's own drag and throw). Any real pointer or key in the
 // playground hands it over at once, and so does a mouse hovering over it;
 // the demo comes back IDLE_MS after the last touch or after the mouse
 // leaves. It doesn't run with reduced motion, or while the playground is off
 // screen.
 const IDLE_MS = 6000;
+/** The curses the demo cursor takes turns casting. */
+const DEMO_HELMS = ['cannonball', 'skimming', 'barnacle'];
 
 function demo(hand) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -130,7 +132,9 @@ function demo(hand) {
   cursor.setAttribute('aria-hidden', 'true');
   cursor.innerHTML =
     '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8.2-6.1 1.3 3.6 7.1-2.7 1.4-3.6-7.1L5 18.3z" fill="#fff" stroke="#1c1c1a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  screen.appendChild(cursor);
+  // It lives beside the desk, not in it, so it can reach the curses panel too.
+  const col = screen.closest('.col');
+  col.appendChild(cursor);
 
   let run = 0; // bumps to cancel the loop in flight
   let idle = 0;
@@ -142,7 +146,11 @@ function demo(hand) {
   const press = (on) => cursor.classList.toggle('down', on);
   const put = (p) => {
     pos = p;
-    cursor.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    // pos is in the desk's px (what the bubble's hand speaks); the cursor is
+    // drawn in the column's, so add where the desk sits in it.
+    const s = screen.getBoundingClientRect();
+    const c = col.getBoundingClientRect();
+    cursor.style.transform = `translate(${p.x + s.left - c.left}px, ${p.y + s.top - c.top}px)`;
   };
   const frame = () => new Promise(requestAnimationFrame);
   const wait = (ms, me) =>
@@ -194,7 +202,25 @@ function demo(hand) {
       press(false);
       await wait(500, me);
 
-      // 2. Then whatever the helm's curse does, done as a visitor would.
+      // 2. Cast the next curse at the helm, by clicking it, where the panel
+      //    sits beside the desk. (Stacked on a phone, it's out of the way,
+      //    so the demo keeps whatever is cast.)
+      const panel = document.querySelector('.curses').getBoundingClientRect();
+      const desk = screen.getBoundingClientRect();
+      if (panel.left >= desk.right) {
+        const next = DEMO_HELMS[(DEMO_HELMS.indexOf(helmNow) + 1) % DEMO_HELMS.length];
+        const pick = document.querySelector(`.helm-pick[data-helm="${next}"]`);
+        const r = pick.getBoundingClientRect();
+        await glide({ x: r.left + r.width * 0.3 - desk.left, y: r.top + r.height / 2 - desk.top }, 1000, me);
+        await wait(200, me);
+        press(true);
+        await wait(110, me);
+        pick.click();
+        press(false);
+        await wait(500, me);
+      }
+
+      // 3. Then whatever the helm's curse does, done as a visitor would.
       const W = screen.clientWidth;
       const H = screen.clientHeight;
       const c = hand.centre();
@@ -253,7 +279,7 @@ function demo(hand) {
   const start = () => {
     if (!visible || document.hidden || hovering) return;
     const me = ++run;
-    loop(me).catch(() => {});
+    loop(me).catch((e) => { if (e !== "stopped") console.error(e); });
   };
   const stop = () => {
     run++;

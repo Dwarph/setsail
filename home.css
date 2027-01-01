@@ -89,7 +89,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- the playground: a desktop at sea, and the curses ---------- */
 .play { background: #1d6b86 url('assets/ocean.webp') center / 1440px auto; margin-top: 32px; }
-.play .col { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(20px, 4vw, 48px); max-width: 1240px; }
+.play .col { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(20px, 4vw, 48px); max-width: 1240px; }
 @media (max-width: 960px) { .play .col { grid-template-columns: minmax(0, 1fr); } }
 
 .screen { position: relative; aspect-ratio: 752 / 488; overflow: hidden; box-shadow: 0 18px 40px rgb(0 0 0 / .3); touch-action: none; user-select: none; -webkit-user-select: none; background: center / cover no-repeat; }
