@@ -217,8 +217,9 @@ function demo(hand) {
         await glide({ x: r.left + r.width * 0.3 - desk.left, y: r.top + r.height / 2 - desk.top }, 1000, me);
         await wait(200, me);
         press(true);
-        await wait(110, me);
+        await wait(140, me);
         pick.click();
+        await wait(260, me);
         press(false);
         await wait(500, me);
       }

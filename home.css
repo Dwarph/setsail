@@ -256,3 +256,7 @@ p { margin: 0 0 1em; }
 .play-grip[data-helm='barnacle'] { cursor: default; }
 .play-skim { z-index: 1; }
 @media (prefers-reduced-motion: reduce) { :root { --dur-slow: 0.01ms; } }
+/* A ring on each pretend click, so it reads as the cursor doing it. */
+.demo-cursor::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; opacity: 0; transform: scale(.3); }
+.demo-cursor.down::after { animation: demo-click .45s ease-out; }
+@keyframes demo-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }
