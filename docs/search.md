@@ -6,8 +6,11 @@ things only Pip can do (they need a login). No paid tools anywhere.
 ## What's in the repo
 
 - `index.html`: a descriptive `<title>` and description, a canonical
-  URL, JSON-LD (`SoftwareApplication`, `Person`, `FAQPage`), and the "What it
-  does" and "Questions" plate below the fold. **Keep the FAQ answers and the
+  URL, JSON-LD (`SoftwareApplication`, `WebSite`, `Person`, `FAQPage`), and the
+  "Questions" plate below the fold. The `WebSite` block is what gives Google
+  the site's name ("Set Sail"), so keep it on the homepage. The H1 carries a
+  visually hidden "screen recorder" so it isn't just the name, which clashes
+  with other things called Sail. **Keep the FAQ answers and the
   `FAQPage` JSON-LD in step.** Each answer leads with its one-line answer, so
   it can be quoted on its own.
 - `changelog/build.mjs`: canonical URL, `<time datetime>` on each
@@ -16,6 +19,7 @@ things only Pip can do (they need a login). No paid tools anywhere.
   advertise. All generated, so nothing to maintain beyond running the build.
 - `robots.txt`: allows everything and points to the sitemap.
 - `sitemap.xml`: add any new page to it.
+- `404.html`: a plain "lost at sea" page with links home, marked `noindex`.
 - `llms.txt`: a plain-text summary for AI tools. Cheap to keep, and its effect
   is unproven. Update it when a headline feature lands.
 - `.github/workflows/indexnow.yml` and `ad1499c224dcbf70d020f3d1d6b14004.txt`:
@@ -43,6 +47,11 @@ things only Pip can do (they need a login). No paid tools anywhere.
 3. **Check the structured data** once it's live:
    search.google.com/test/rich-results and validator.schema.org, for both
    `/` and `/changelog/`.
+
+Set Sail moved from pipturner.co.uk/setsail/ to setsail.video on
+2026-12-31, and the old URLs 301 here. Google's Change of Address tool only
+works for whole domains, so the new property needs its own sitemap submission
+and indexing request rather than a move.
 
 ## Every month (20 minutes)
 

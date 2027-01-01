@@ -2,14 +2,14 @@
 <!-- THE STORE-LAUNCH SWITCH. "beta" shows the beta signup form; change it
      to "store" on launch day to show the store buttons and pricing instead.
      Everything that differs is marked class="if-beta" or class="if-store". -->
-<html lang="en" data-launch="beta">
+<html lang="en-GB" data-launch="beta">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Set Sail is a delightful screen recorder for macOS and Windows. Record your screen, a window or a region, with a webcam bubble you can throw, stretch and skim, plus mic and system audio. No account, and your recordings stay on your computer. Pay once, no subscription.">
   <link rel="canonical" href="https://setsail.video/">
-  <meta property="og:title" content="Set Sail">
+  <meta property="og:title" content="Set Sail - a delightful screen recorder for Mac and Windows">
   <meta property="og:description" content="A delightful screen recorder for macOS and Windows. Pay once, no subscription.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://setsail.video/">
@@ -48,10 +48,15 @@
         "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Screen recorder",
         "operatingSystem": "macOS, Windows",
-        "inLanguage": "en",
+        "inLanguage": "en-GB",
         "isAccessibleForFree": false,
         "offers": { "@type": "Offer", "price": "19.99", "priceCurrency": "GBP" },
         "releaseNotes": "https://setsail.video/changelog/",
+        "screenshot": [
+          "https://setsail.video/assets/shot-2.webp",
+          "https://setsail.video/assets/shot-4.webp",
+          "https://setsail.video/assets/shot-6.webp"
+        ],
         "author": { "@id": "https://pipturner.co.uk/#pip" },
         "publisher": { "@id": "https://pipturner.co.uk/#pip" }
       },
@@ -69,9 +74,11 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://pipturner.co.uk/#website",
-        "name": "Pip Turner",
-        "url": "https://pipturner.co.uk/",
+        "@id": "https://setsail.video/#website",
+        "name": "Set Sail",
+        "alternateName": ["Set Sail screen recorder", "setsail.video"],
+        "url": "https://setsail.video/",
+        "inLanguage": "en-GB",
         "publisher": { "@id": "https://pipturner.co.uk/#pip" }
       },
       {
@@ -79,8 +86,8 @@
         "@id": "https://setsail.video/#page",
         "name": "Set Sail - a delightful screen recorder for Mac and Windows",
         "url": "https://setsail.video/",
-        "inLanguage": "en",
-        "isPartOf": { "@id": "https://pipturner.co.uk/#website" },
+        "inLanguage": "en-GB",
+        "isPartOf": { "@id": "https://setsail.video/#website" },
         "about": { "@id": "https://setsail.video/#app" },
         "mainEntity": { "@id": "https://setsail.video/#app" },
         "primaryImageOfPage": "https://setsail.video/assets/og.jpg"
@@ -91,7 +98,7 @@
           {
             "@type": "Question",
             "name": "How much does Set Sail cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "£19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It’s free while in beta. When it launches on the Mac App Store and the Microsoft Store, it’s £19.99 once, with no subscription." }
           },
           {
             "@type": "Question",
@@ -127,6 +134,16 @@
             "@type": "Question",
             "name": "Can my webcam fill the whole recording?",
             "acceptedAnswer": { "@type": "Answer", "text": "Yes. Spotlight makes your webcam fill the recording in one press, in front of a colour, a gradient, the sea or your own image, and a take can start already in Spotlight." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Set Sail blur or remove my webcam background?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The webcam bubble can blur your background, cut you out of it, or put you in front of a colour, a gradient, the sea or your own image." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Set Sail show up in its own recordings?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Set Sail's own windows, including the pause and stop controls, stay out of the recording unless you choose to show them. Your webcam bubble still shows, wherever you put it." }
           },
           {
             "@type": "Question",
@@ -196,7 +213,7 @@
     <section class="hero" id="get">
       <div class="col">
         <img class="icon" src="assets/icon.svg" alt="" width="120" height="120">
-        <h1>Set Sail</h1>
+        <h1>Set Sail<span class="visually-hidden"> screen recorder</span></h1>
         <p class="sub">An effortless screen recorder for Mac and Windows that’s fun to use.</p>
       <div class="if-beta">
         <form class="ss-signup" id="signupForm" novalidate>
@@ -351,7 +368,7 @@
         <h2 id="ssFaqHeading">Questions</h2>
         <div class="ss-faq">
       <h3>How much does it cost?</h3>
-      <p>£19.99 once, with no subscription, from the Mac App Store and the Microsoft Store when it launches.</p>
+      <p>It’s free while in beta. When it launches on the Mac App Store and the Microsoft Store, it’s £19.99 once, with no subscription.</p>
 
       <h3>Do my recordings get uploaded anywhere?</h3>
       <p>No. Recordings save straight to a folder on your computer and stay there. There's no account to make. Crash reports and usage stats are off unless you choose to turn them on, and the <a href="privacypolicy/">privacy policy</a> says exactly what they contain.</p>
@@ -373,6 +390,12 @@
 
       <h3>Can my webcam fill the whole recording?</h3>
       <p>Yes. Spotlight makes your webcam fill the recording in one press, in front of a colour, a gradient, the sea or your own image, and a take can start already in Spotlight.</p>
+
+      <h3>Can it blur or remove my webcam background?</h3>
+      <p>Yes. The webcam bubble can blur your background, cut you out of it, or put you in front of a colour, a gradient, the sea or your own image.</p>
+
+      <h3>Does Set Sail show up in its own recordings?</h3>
+      <p>No. Set Sail's own windows, including the pause and stop controls, stay out of the recording unless you choose to show them. Your webcam bubble still shows, wherever you put it.</p>
 
       <h3>What are the Sea Witch's Curses?</h3>
       <p>Playful, optional ways for Set Sail's webcam bubble to move. Cast them in Settings → Webcam Appearance → Curses: the Jellyfish stretches the bubble as you drag it, the Cannonball lets you throw it, the Skimming Stone skims it across the screen, and the Barnacle has it cling to your cursor.</p>
