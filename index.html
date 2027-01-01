@@ -181,6 +181,8 @@
         <path d="M4.5 13.5Q5 20.5 12 21q7-.5 7.5-7.5" />
         <path d="M3 15.2 4.5 13.5l1.9 1.2M21 15.2l-1.5-1.7-1.9 1.2" />
       </symbol>
+<symbol id="icon-curse-stone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.5" rx="6" ry="2.7" fill="currentColor" stroke="none"/><path d="M4 14.5q8 4 16 0"/><path d="M6.5 17.8q5.5 2.6 11 0" opacity=".75"/><path d="M9.5 20.6q2.5 1 5 0" opacity=".5"/></symbol>
+<symbol id="icon-curse-barnacle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3 17 11.5l-5.8 1.4L8.4 19Z" fill="currentColor" fill-opacity=".18"/><circle cx="15.37" cy="18.27" r="3.8" fill="currentColor" stroke="none"/></symbol>
       <symbol id="icon-curse-helm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="6.3" fill="currentColor" fill-opacity=".18" />
         <circle cx="12" cy="12" r="1.7" fill="currentColor" />
@@ -271,7 +273,7 @@
               <div class="win code" style="left:330px;top:140px;width:360px;height:270px"><div class="bar"><i></i><i></i><i></i></div><div class="lines"><span style="width:120px"></span><span style="width:191px"></span><span style="width:262px"></span><span style="width:153px"></span><span style="width:224px"></span><span style="width:295px"></span><span style="width:186px"></span></div></div>
             </div>
           </div>
-          <p class="play-hint">Drag the bubble, or the windows. Then cast a curse.</p>
+          <p class="play-hint" id="playHint">Drag the bubble, or the windows. Then cast a curse.</p>
         </div>
 
         <section class="curses" aria-labelledby="cursesHeading">
@@ -299,9 +301,18 @@
                   <span><span class="helm-pick-name">Curse of the Cannonball</span><span class="helm-pick-hint">Fling your camera like a cannonball.</span></span>
                   <span class="helm-pick-mark" aria-hidden="true"></span>
                 </button>
+                <button type="button" class="helm-pick" role="radio" aria-checked="false" data-helm="skimming">
+                  <span class="sigil"><svg><use href="#icon-curse-stone"/></svg></span>
+                  <span><span class="helm-pick-name">Curse of the Skimming Stone</span><span class="helm-pick-hint">Pull it back and let it skim.</span></span>
+                  <span class="helm-pick-mark" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="helm-pick" role="radio" aria-checked="false" data-helm="barnacle">
+                  <span class="sigil"><svg><use href="#icon-curse-barnacle"/></svg></span>
+                  <span><span class="helm-pick-name">Curse of the Barnacle</span><span class="helm-pick-hint">Your camera clings to your cursor.</span></span>
+                  <span class="helm-pick-mark" aria-hidden="true"></span>
+                </button>
               </div>
             </div>
-            <p class="curse-more">The Skimming Stone and the Barnacle are waiting in the app.</p>
           </div>
         </section>
       </div>

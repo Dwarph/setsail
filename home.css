@@ -7,6 +7,8 @@
    if the app's palette moves. */
 
 :root {
+  /* Read by the app's own Skimming Stone code (tokenMs), as in tokens.css. */
+  --dur-slow: 320ms;
   color-scheme: light;
   --cream: #fafaf7;
   --ink: #1c1c1a;
@@ -164,7 +166,6 @@ p { margin: 0 0 1em; }
 .helm-pick-mark::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--on-curse); transform: scale(0); transition: transform 200ms var(--ease); }
 .helm-pick.on .helm-pick-mark { box-shadow: inset 0 0 0 2px var(--on-curse); }
 .helm-pick.on .helm-pick-mark::after { transform: scale(1); }
-.curse-more { margin: 4px 4px 0; font-size: 13px; color: var(--on-curse-muted); }
 
 /* ---------- features ---------- */
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px; padding: 88px 24px 48px; max-width: 1200px; margin: 0 auto; }
@@ -250,3 +251,8 @@ p { margin: 0 0 1em; }
 .demo-cursor.on { opacity: 1; }
 .demo-cursor svg { display: block; margin: -3px 0 0 -5px; transition: transform .12s; transform-origin: 5px 3px; }
 .demo-cursor.down svg { transform: scale(.85); }
+
+/* The Barnacle isn't dragged: no grab hand over it. */
+.play-grip[data-helm='barnacle'] { cursor: default; }
+.play-skim { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { :root { --dur-slow: 0.01ms; } }
