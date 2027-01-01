@@ -7,6 +7,8 @@
    if the app's palette moves. */
 
 :root {
+  /* Read by the app's own Skimming Stone code (tokenMs), as in tokens.css. */
+  --dur-slow: 320ms;
   color-scheme: light;
   --cream: #fafaf7;
   --ink: #1c1c1a;
@@ -87,7 +89,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- the playground: a desktop at sea, and the curses ---------- */
 .play { background: #1d6b86 url('assets/ocean.webp') center / 1440px auto; margin-top: 32px; }
-.play .col { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(20px, 4vw, 48px); max-width: 1240px; }
+.play .col { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; padding-top: clamp(20px, 4vw, 48px); padding-bottom: clamp(20px, 4vw, 48px); max-width: 1240px; }
 @media (max-width: 960px) { .play .col { grid-template-columns: minmax(0, 1fr); } }
 
 .screen { position: relative; aspect-ratio: 752 / 488; overflow: hidden; box-shadow: 0 18px 40px rgb(0 0 0 / .3); touch-action: none; user-select: none; -webkit-user-select: none; background: center / cover no-repeat; }
@@ -164,7 +166,6 @@ p { margin: 0 0 1em; }
 .helm-pick-mark::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--on-curse); transform: scale(0); transition: transform 200ms var(--ease); }
 .helm-pick.on .helm-pick-mark { box-shadow: inset 0 0 0 2px var(--on-curse); }
 .helm-pick.on .helm-pick-mark::after { transform: scale(1); }
-.curse-more { margin: 4px 4px 0; font-size: 13px; color: var(--on-curse-muted); }
 
 /* ---------- features ---------- */
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px; padding: 88px 24px 48px; max-width: 1200px; margin: 0 auto; }
@@ -250,3 +251,12 @@ p { margin: 0 0 1em; }
 .demo-cursor.on { opacity: 1; }
 .demo-cursor svg { display: block; margin: -3px 0 0 -5px; transition: transform .12s; transform-origin: 5px 3px; }
 .demo-cursor.down svg { transform: scale(.85); }
+
+/* The Barnacle isn't dragged: no grab hand over it. */
+.play-grip[data-helm='barnacle'] { cursor: default; }
+.play-skim { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { :root { --dur-slow: 0.01ms; } }
+/* A ring on each pretend click, so it reads as the cursor doing it. */
+.demo-cursor::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; opacity: 0; transform: scale(.3); }
+.demo-cursor.down::after { animation: demo-click .45s ease-out; }
+@keyframes demo-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }

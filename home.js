@@ -76,11 +76,19 @@ face.onload = () => {
 face.src = 'assets/bubble-face.jpg';
 
 // ---------- the Sea Witch's Curses ----------
+let helmNow = 'cannonball'; // which curse has the helm, for the demo cursor
+const HINTS = {
+  anchor: 'Drag the bubble, or the windows. It stays where you drop it.',
+  cannonball: 'Drag the bubble and fling it. The windows move too.',
+  skimming: 'Press the bubble, pull back and let go to skim it.',
+  barnacle: 'Move your pointer past the bubble and it follows.',
+};
 function curses(bubble) {
   const jelly = document.getElementById('jellySwitch');
   const jellyCard = document.getElementById('curseJelly');
   const picks = [...document.querySelectorAll('.helm-pick')];
   let helm = picks.find((p) => p.classList.contains('on'))?.dataset.helm ?? 'anchor';
+  const hint = document.getElementById('playHint');
   const cast = () => {
     jellyCard.classList.toggle('on', jelly.checked);
     for (const p of picks) {
@@ -89,6 +97,8 @@ function curses(bubble) {
       p.setAttribute('aria-checked', String(on));
     }
     bubble.cast({ stretch: jelly.checked, helm });
+    helmNow = helm;
+    hint.textContent = HINTS[helm];
   };
   jelly.addEventListener('change', cast);
   for (const p of picks) {
@@ -102,14 +112,17 @@ function curses(bubble) {
 
 // ---------- the demo cursor ----------
 // While nobody is playing, a pretend cursor shows what the playground does:
-// it drags a window, then picks up the bubble and throws it. It goes through
-// the same paths as a real pointer (placeWin, and the bubble's hand, which
+// it drags a window, casts the next curse at the helm, then does what that
+// curse does: throws the bubble, skims it, or walks off with it on the
+// Barnacle's leash. It goes through the same paths as a real pointer (placeWin, and the bubble's hand, which
 // runs the app's own drag and throw). Any real pointer or key in the
 // playground hands it over at once, and so does a mouse hovering over it;
 // the demo comes back IDLE_MS after the last touch or after the mouse
 // leaves. It doesn't run with reduced motion, or while the playground is off
 // screen.
 const IDLE_MS = 6000;
+/** The curses the demo cursor takes turns casting. */
+const DEMO_HELMS = ['cannonball', 'skimming', 'barnacle'];
 
 function demo(hand) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -119,7 +132,9 @@ function demo(hand) {
   cursor.setAttribute('aria-hidden', 'true');
   cursor.innerHTML =
     '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8.2-6.1 1.3 3.6 7.1-2.7 1.4-3.6-7.1L5 18.3z" fill="#fff" stroke="#1c1c1a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  screen.appendChild(cursor);
+  // It lives beside the desk, not in it, so it can reach the curses panel too.
+  const col = screen.closest('.col');
+  col.appendChild(cursor);
 
   let run = 0; // bumps to cancel the loop in flight
   let idle = 0;
@@ -131,7 +146,14 @@ function demo(hand) {
   const press = (on) => cursor.classList.toggle('down', on);
   const put = (p) => {
     pos = p;
-    cursor.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    // pos is in the desk's px (what the bubble's hand speaks); the cursor is
+    // drawn in the column's, so add where the desk sits in it.
+    const s = screen.getBoundingClientRect();
+    const c = col.getBoundingClientRect();
+    cursor.style.transform = `translate(${p.x + s.left - c.left}px, ${p.y + s.top - c.top}px)`;
+    // The Barnacle clings to every pointer, the pretend one included: wherever
+    // the cursor goes (a window's title bar, the curses panel), it tows.
+    if (helmNow === 'barnacle') hand.move(p.x, p.y);
   };
   const frame = () => new Promise(requestAnimationFrame);
   const wait = (ms, me) =>
@@ -183,31 +205,73 @@ function demo(hand) {
       press(false);
       await wait(500, me);
 
-      // 2. Pick up the bubble, wobble it about (jelly), then throw it.
-      const c = hand.centre();
-      await glide({ x: c.x, y: c.y + 6 }, 900, me);
-      await wait(150, me);
-      press(true);
-      hand.grab(pos.x, pos.y);
-      holding = () => hand.release();
+      // 2. Cast the next curse at the helm, by clicking it, where the panel
+      //    sits beside the desk. (Stacked on a phone, it's out of the way,
+      //    so the demo keeps whatever is cast.)
+      const panel = document.querySelector('.curses').getBoundingClientRect();
+      const desk = screen.getBoundingClientRect();
+      if (panel.left >= desk.right) {
+        const next = DEMO_HELMS[(DEMO_HELMS.indexOf(helmNow) + 1) % DEMO_HELMS.length];
+        const pick = document.querySelector(`.helm-pick[data-helm="${next}"]`);
+        const r = pick.getBoundingClientRect();
+        await glide({ x: r.left + r.width * 0.3 - desk.left, y: r.top + r.height / 2 - desk.top }, 1000, me);
+        await wait(200, me);
+        press(true);
+        await wait(140, me);
+        pick.click();
+        await wait(260, me);
+        press(false);
+        await wait(500, me);
+      }
+
+      // 3. Then whatever the helm's curse does, done as a visitor would.
       const W = screen.clientWidth;
       const H = screen.clientHeight;
-      // Carry it to a launch spot on the near side, wobbling on the way.
-      const right = pos.x > W / 2;
-      const launch = { x: right ? W * 0.66 : W * 0.34, y: H * (turn % 2 ? 0.32 : 0.62) };
-      await glide(launch, 1100, me, (p) => hand.move(p.x, p.y));
-      await wait(200, me);
-      // Wind up: draw back, away from where it's going...
-      const dir = { x: right ? -1 : 1, y: turn % 2 ? 0.55 : -0.55 };
-      await glide({ x: pos.x - dir.x * W * 0.07, y: pos.y - dir.y * W * 0.07 }, 380, me, (p) => hand.move(p.x, p.y), (t) => 1 - (1 - t) ** 3);
-      await wait(120, me);
-      // ...then let fly: a fast, straight flick across the desk, so the
-      // Cannonball carries it into the far wall and it bounces off.
-      const flick = { x: pos.x + dir.x * W * 0.3, y: pos.y + dir.y * W * 0.3 };
-      await glide(flick, 85, me, (p) => hand.move(p.x, p.y), (t) => t);
-      hand.release();
-      holding = null;
-      press(false);
+      const c = hand.centre();
+      const right = c.x > W / 2;
+      if (helmNow === 'barnacle') {
+        // No press: the pointer comes to the bubble and walks off with it.
+        await glide({ x: c.x + (right ? -1 : 1) * 30, y: c.y + 20 }, 900, me);
+        await wait(300, me);
+        const away = { x: right ? W * 0.22 : W * 0.78, y: H * (turn % 2 ? 0.3 : 0.7) };
+        await glide(away, 1600, me, (p) => hand.move(p.x, p.y));
+        await glide({ x: away.x + (right ? 1 : -1) * W * 0.08, y: away.y + (turn % 2 ? 1 : -1) * H * 0.2 }, 900, me, (p) => hand.move(p.x, p.y));
+      } else if (helmNow === 'skimming') {
+        // Press the middle, pull back (the stones show where it'll land), let go.
+        await glide({ x: c.x, y: c.y }, 900, me);
+        await wait(150, me);
+        press(true);
+        hand.grab(pos.x, pos.y);
+        holding = () => hand.release();
+        const back = { x: (right ? 1 : -1) * W * 0.12, y: (turn % 2 ? 1 : -1) * H * 0.1 };
+        await glide({ x: pos.x + back.x, y: pos.y + back.y }, 700, me, (p) => hand.move(p.x, p.y));
+        await wait(600, me);
+        hand.release(pos.x, pos.y);
+        holding = null;
+        press(false);
+      } else {
+        // Pick up the bubble, wobble it about (jelly), then throw it.
+        await glide({ x: c.x, y: c.y + 6 }, 900, me);
+        await wait(150, me);
+        press(true);
+        hand.grab(pos.x, pos.y);
+        holding = () => hand.release();
+        // Carry it to a launch spot on the near side, wobbling on the way.
+        const launch = { x: right ? W * 0.66 : W * 0.34, y: H * (turn % 2 ? 0.32 : 0.62) };
+        await glide(launch, 1100, me, (p) => hand.move(p.x, p.y));
+        await wait(200, me);
+        // Wind up: draw back, away from where it's going...
+        const dir = { x: right ? -1 : 1, y: turn % 2 ? 0.55 : -0.55 };
+        await glide({ x: pos.x - dir.x * W * 0.07, y: pos.y - dir.y * W * 0.07 }, 380, me, (p) => hand.move(p.x, p.y), (t) => 1 - (1 - t) ** 3);
+        await wait(120, me);
+        // ...then let fly: a fast, straight flick across the desk, so the
+        // Cannonball carries it into the far wall and it bounces off.
+        const flick = { x: pos.x + dir.x * W * 0.3, y: pos.y + dir.y * W * 0.3 };
+        await glide(flick, 85, me, (p) => hand.move(p.x, p.y), (t) => t);
+        hand.release();
+        holding = null;
+        press(false);
+      }
       await wait(400, me);
       while (hand.flying) await wait(100, me);
       await wait(1400, me);
@@ -219,7 +283,7 @@ function demo(hand) {
   const start = () => {
     if (!visible || document.hidden || hovering) return;
     const me = ++run;
-    loop(me).catch(() => {});
+    loop(me).catch((e) => { if (e !== "stopped") console.error(e); });
   };
   const stop = () => {
     run++;
