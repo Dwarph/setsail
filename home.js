@@ -57,7 +57,7 @@ for (const win of desk.querySelectorAll('.win')) {
 }
 
 // ---------- the bubble ----------
-// Pip talking: a silent loop cut from the store preview's own take (the
+// Pip talking: a silent 20s loop cut from Pip's raw demo footage (the
 // bubble as Set Sail drew it, so already square, mirrored and softened by the
 // app's Light background blur, hence cropped: true). If the clip can't play,
 // the still from the store shots stands in. Under reduced motion the clip
