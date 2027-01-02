@@ -299,6 +299,7 @@ p { margin: 0 0 1em; }
 .press .copy { max-width: 62ch; }
 .press .copy p { margin: 0 0 1em; }
 .press .copy p:last-child { margin: 0; }
+.press-row .note { color: var(--muted); margin: -8px 0 16px; }
 .press-row h3 { font-size: 19px; margin: 8px 0 12px; }
 .press-row .shots + h3 { margin-top: 32px; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
