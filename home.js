@@ -57,23 +57,54 @@ for (const win of desk.querySelectorAll('.win')) {
 }
 
 // ---------- the bubble ----------
-// Pip's own take, as the store shots use it: a still from his camera with
-// the room softened by the app's Light background blur.
-const src = document.createElement('canvas');
-src.width = src.height = 512;
-const face = new Image();
-face.onload = () => {
-  src.getContext('2d').drawImage(face, 0, 0, 512, 512);
+// Pip talking: a silent 12s loop of Pip's acting bits from the demo footage (the
+// bubble as Set Sail drew it, so already square, mirrored and softened by the
+// app's Light background blur, hence cropped: true). If the clip can't play,
+// the still from the store shots stands in. Under reduced motion the clip
+// holds on its first frame.
+let started = false;
+const start = (source, cropped) => {
+  if (started) return;
+  started = true;
   const bubble = playBubble({
     stage: screen,
-    source: src,
+    source,
+    cropped,
     size: Math.round(Math.min(180, screen.clientWidth * 0.2)),
     at: { x: 0.72, y: 0.36 },
   });
   curses(bubble);
   demo(bubble.hand);
 };
-face.src = 'assets/bubble-face.jpg';
+const still = () => {
+  const src = document.createElement('canvas');
+  src.width = src.height = 512;
+  const face = new Image();
+  face.onload = () => {
+    src.getContext('2d').drawImage(face, 0, 0, 512, 512);
+    start(src, true);
+  };
+  face.src = 'assets/bubble-face.jpg';
+};
+const clip = document.createElement('video');
+Object.assign(clip, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+clip.setAttribute('muted', '');
+clip.setAttribute('playsinline', '');
+clip.setAttribute('aria-hidden', 'true');
+clip.className = 'bubble-clip';
+clip.poster = 'assets/pip-talking-poster.jpg';
+clip.src = 'assets/pip-talking.mp4';
+document.body.appendChild(clip);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+clip.addEventListener('loadeddata', () => {
+  start(clip, true);
+  if (!calm) clip.play().catch(() => {});
+}, { once: true });
+clip.addEventListener('error', still, { once: true });
+// A browser that won't load it in time (data saver, say) gets the still.
+setTimeout(() => {
+  if (!started) still();
+}, 4000);
 
 // ---------- the Sea Witch's Curses ----------
 let helmNow = 'cannonball'; // which curse has the helm, for the demo cursor

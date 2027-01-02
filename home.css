@@ -252,6 +252,8 @@ p { margin: 0 0 1em; }
 .demo-cursor.down::after { animation: demo-click .45s ease-out; }
 @keyframes demo-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }
 
+/* The bubble's clip is drawn by WebGL; the element itself stays out of sight. */
+.bubble-clip { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -10px; top: -10px; }
 /* ---------- the roadmap page (roadmap/) ---------- */
 /* No homepage row: Pip took it off (2027-01-02); the top bar links it. */
 /* The roadmap page: Next, Soon, Later (after Obsidian's and Sketch's
