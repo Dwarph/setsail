@@ -254,22 +254,10 @@ p { margin: 0 0 1em; }
 
 /* The bubble's clip is drawn by WebGL; the element itself stays out of sight. */
 .bubble-clip { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -10px; top: -10px; }
-/* ---------- the roadmap: one row here, the list on roadmap/ ---------- */
-/* Chosen over a full section (Porthole design/site-roadmap.html, C): about
-   200px against 700px, and plans stay out of the pitch. */
-.horizon { padding: 0 24px 88px; }
-.horizon a { display: flex; align-items: center; gap: 18px; max-width: 880px; margin: 0 auto; padding: 20px 24px; background: var(--powder-50); border: 1px solid var(--powder-100); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-.horizon a:hover { border-color: #2397dd; transform: translateY(-1px); }
-.horizon .spark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #dcecf8; color: var(--powder-700); }
-.horizon .spark svg { width: 24px; height: 24px; }
-.horizon .what { flex: 1; min-width: 0; }
-.horizon .name { display: block; font: 700 20px var(--font-display); }
-.horizon .first { display: block; color: var(--muted); margin-top: 4px; }
-.horizon .go { flex: none; font-weight: 700; color: var(--powder-700); }
-@media (max-width: 600px) { .horizon a { flex-wrap: wrap; } .horizon .go { width: 100%; } }
-
-/* The roadmap page: Next, Soon, Later, each with a line on what it means
-   (after Obsidian's and Sketch's roadmaps), and no dates. The mark fills
+/* ---------- the roadmap page (roadmap/) ---------- */
+/* No homepage row: Pip took it off (2027-01-02); the top bar links it. */
+/* The roadmap page: Next, Soon, Later (after Obsidian's and Sketch's
+   roadmaps), and no dates. The mark fills
    less as a stage gets further off. Its top (sea band, title plate) is
    page-head.css, shared with the changelog, so the column is the plate's. */
 .roadmap { padding-bottom: 88px; }
@@ -278,7 +266,6 @@ p { margin: 0 0 1em; }
 .roadmap .page-head + .stage { border-top: 0; }
 .stage-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 20px; }
 .stage-head h2 { display: flex; align-items: center; gap: 12px; font-size: 28px; margin: 0; }
-.stage-head p { color: var(--muted); font-size: 16px; margin: 0; }
 .stage .mark { flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--powder-700); }
 .stage-next .mark { background: var(--powder-700); }
 .stage-soon .mark { background: linear-gradient(90deg, var(--powder-700) 50%, transparent 50%); }
