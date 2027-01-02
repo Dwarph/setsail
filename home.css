@@ -260,3 +260,29 @@ p { margin: 0 0 1em; }
 .demo-cursor::after { content: ''; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; opacity: 0; transform: scale(.3); }
 .demo-cursor.down::after { animation: demo-click .45s ease-out; }
 @keyframes demo-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.3); } }
+
+/* ---------- the roadmap: one row here, the list on roadmap/ ---------- */
+/* Chosen over a full section (Porthole design/site-roadmap.html, C): about
+   200px against 700px, and plans stay out of the pitch. */
+.horizon { padding: 0 24px 88px; }
+.horizon a { display: flex; align-items: center; gap: 18px; max-width: 880px; margin: 0 auto; padding: 20px 24px; background: var(--powder-50); border: 1px solid var(--powder-100); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.horizon a:hover { border-color: #2397dd; transform: translateY(-1px); }
+.horizon .spark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #dcecf8; color: var(--powder-700); }
+.horizon .spark svg { width: 24px; height: 24px; }
+.horizon .what { flex: 1; min-width: 0; }
+.horizon .kicker, .roadmap .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.horizon .name { display: block; font: 700 20px var(--font-display); margin-top: 2px; }
+.horizon .first { display: block; color: var(--muted); margin-top: 4px; }
+.horizon .go { flex: none; font-weight: 700; color: var(--powder-700); }
+@media (max-width: 600px) { .horizon a { flex-wrap: wrap; } .horizon .go { width: 100%; } }
+
+.roadmap { padding: 72px 0 88px; }
+.roadmap .col { max-width: 960px; }
+.roadmap .kicker { margin-bottom: 10px; }
+.roadmap .lede { color: var(--muted); font-size: 19px; max-width: 48ch; }
+.roadmap ul { list-style: none; margin: 40px 0 48px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.roadmap li { border-top: 2px solid var(--powder-300); padding-top: 16px; }
+.roadmap li h2 { font-size: 21px; letter-spacing: -0.3px; }
+.roadmap li p { color: var(--muted); font-size: 16px; margin: 0; }
+.roadmap .ask { color: var(--muted); }
+@media (max-width: 700px) { .roadmap ul { grid-template-columns: minmax(0, 1fr); gap: 24px; } }

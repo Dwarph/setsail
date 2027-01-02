@@ -33,3 +33,4 @@
 - [Release feed](https://setsail.video/changelog/feed.xml): an Atom feed of every release
 - [Privacy policy](https://setsail.video/privacypolicy/): what the app can access and what, if anything, it sends
 - [Support](https://setsail.video/support/): fixes for common problems, and how to get in touch
+- [Roadmap](https://setsail.video/roadmap/): features planned for later in 2027, none of them in the app yet
