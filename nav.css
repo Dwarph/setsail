@@ -28,7 +28,7 @@
    links (Pip: "too busy" with the wordmark, 2027-01-02). */
 @media (max-width: 700px) { .nav .btn-dl { display: none; } .nav .nav-row { gap: 16px; } .nav .links { gap: 18px; } }
 @media (max-width: 600px) { .brand .word { display: none; } }
-/* Four links (Press kit joined, 2027-01-02) fit a 360px phone only if they
+/* Four links (Press joined, 2027-01-02) fit a 360px phone only if they
    tighten up. */
 @media (max-width: 400px) { .nav .nav-row { gap: 12px; padding: 0 16px; } .nav .links { gap: 12px; } .nav .links a { font-size: 15px; } }
 @media (max-width: 340px) { .nav .links { gap: 10px; } .nav .links a { font-size: 14px; } }
