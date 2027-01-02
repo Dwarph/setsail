@@ -319,6 +319,7 @@ const NAV = `  <header class="nav">
       <nav class="links" aria-label="Site">
         <a href="./" aria-current="page">Changelog</a>
         <a href="../roadmap/">Roadmap</a>
+        <a href="../press/">Press kit</a>
         <a href="../support/">Support</a>
       </nav>
       <a class="btn-dl" href="../#get">Get Set Sail</a>
