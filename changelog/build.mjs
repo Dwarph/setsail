@@ -369,7 +369,6 @@ ${renderJsonLd(releases)}
 <body>
 ${NAV}
 
-  <div class="page-sea" aria-hidden="true"></div>
 
   <main class="cl-page page-column">
     <header class="cl-head page-head">

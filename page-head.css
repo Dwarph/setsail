@@ -2,7 +2,6 @@
  * under the top bar, with the page's title on a cream plate straddling its
  * edge. Moved out of changelog/changelog.css (2027-01-02, Pip: "use the same
  * header as changelog in the roadmap too"). Markup:
- *   <div class="page-sea"></div>
  *   <main class="page-column"> <header class="page-head">
  *     <h1 class="page-title">…</h1> <p class="page-lead">…</p> … */
 
@@ -19,20 +18,29 @@
  */
 :root {
   --ph-plate-w: 800px;      /* plate width; the boat's crop follows it */
-  --ph-band-h: 240px;       /* how deep the water is */
-  --ph-plate-top: 64px;     /* pushes the plate down, deepening the straddle */
+  --ph-plate-top: 64px;     /* water above the plate */
+  --ph-overhang: 47px;      /* how far the plate hangs below the water */
   --ph-plate-radius: 26px;
   --ph-band-fade: 0px;      /* 0 = hard edge; larger softens it into the cream */
 }
 
-/* Absolute rather than fixed: this page scrolls, and the band belongs to the
-   top of the document, not to the viewport. */
-.page-sea {
+/* The water is drawn by the plate itself, so the plate overhangs it by the
+   same amount whatever the title and lead wrap to. Before the top bar came
+   (2027-01-02) the band was a fixed 240px (200px narrow) and the plate held
+   the logo and button too: on the live changelog it overhung by 47px on a
+   desktop and about 70-90px narrower. Those are the numbers kept here (Pip:
+   "the card straddling it to the same amount it did before"). The band spans
+   the viewport from the top bar down; html clips it sideways. */
+html { overflow-x: clip; }
+.page-head { position: relative; }
+.page-head::before {
+  content: '';
   position: absolute;
-  /* Under the top bar (../nav.css: 76px + its 1px rule). */
-  inset: 77px 0 auto 0;
-  height: var(--ph-band-h);
-  z-index: 0;
+  z-index: -1;
+  top: calc(-1 * var(--ph-plate-top));
+  bottom: var(--ph-overhang);
+  left: calc(50% - 50vw);
+  width: 100vw;
   background-color: #1C6A7B;
   background-image: url('assets/ocean.webp');
   background-repeat: no-repeat;
@@ -69,8 +77,8 @@
    about 920px of viewport, and below that the boat clips both the plate's edge
    and the screen's. */
 @media (max-width: 919px) {
-  :root { --ph-band-h: 200px; }
-  .page-sea {
+  :root { --ph-overhang: 72px; }
+  .page-head::before {
     background-size: cover;
     background-position: center;
   }
