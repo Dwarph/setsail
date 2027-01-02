@@ -358,6 +358,7 @@ function renderPage({ h1, lead, releases }) {
   <link rel="stylesheet" href="../setsail.css">
   <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="changelog.css">
+  <link rel="stylesheet" href="../page-head.css">
   <title>Set Sail - Changelog</title>
 
   <script type="application/ld+json">
@@ -368,11 +369,11 @@ ${renderJsonLd(releases)}
 <body>
 ${NAV}
 
-  <div class="cl-sea" aria-hidden="true"></div>
+  <div class="page-sea" aria-hidden="true"></div>
 
-  <main class="cl-page">
-    <header class="cl-head">
-      <h1 class="ss-title">${escapeHtml(h1)}</h1>
+  <main class="cl-page page-column">
+    <header class="cl-head page-head">
+      <h1 class="ss-title page-title">${escapeHtml(h1)}</h1>
       <p class="ss-lead cl-lead">${inline(lead)}</p>
     </header>
 
