@@ -1,0 +1,29 @@
+/* The site's top bar, shared by the homepage, the roadmap and the changelog
+   (changelog/build.mjs writes it into that page). Links go to pages, never to
+   homepage sections (Pip, 2027-01-02). Self-contained: the changelog doesn't
+   load home.css, so the values it needs are set here. */
+.nav {
+  --nav-ink: #1c1c1a;
+  --nav-line: #e6e2d9;
+  --nav-cta: #ff7a52;
+  --nav-cta-hover: #fe6639;
+  position: relative;
+  z-index: 2;
+  background: #fafaf7;
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-ink);
+  font-family: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.nav .nav-row { display: flex; align-items: center; gap: 28px; height: 76px; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 22px 'Outfit', system-ui, sans-serif; color: inherit; text-decoration: none; flex: none; }
+.brand svg { width: 34px; height: 34px; }
+.nav .links { display: flex; gap: 24px; margin-left: auto; }
+.nav .links a { color: inherit; text-decoration: none; font-weight: 700; font-size: 16px; }
+.nav .links a:hover, .nav .links a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.btn-dl { background: var(--nav-cta, #ff7a52); color: #1c1c1a; border-radius: 999px; padding: 10px 20px; font: 700 16px 'Nunito Sans', system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
+.btn-dl:hover { background: var(--nav-cta-hover, #fe6639); }
+.nav :focus-visible { outline: 3px solid #2397dd; outline-offset: 3px; }
+/* Phones: the links stay; the button goes (the logo still leads home, where
+   it is), then the wordmark. */
+@media (max-width: 700px) { .nav .btn-dl { display: none; } .nav .nav-row { gap: 16px; } .nav .links { gap: 18px; } }
+@media (max-width: 440px) { .brand .word { display: none; } }

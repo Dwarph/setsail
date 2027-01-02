@@ -60,17 +60,7 @@ p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid #2397dd; outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- nav ---------- */
-.nav { border-bottom: 1px solid var(--sand-300); }
-.nav .col { display: flex; align-items: center; gap: 28px; height: 76px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 22px var(--font-display); color: inherit; text-decoration: none; }
-.brand svg { width: 34px; height: 34px; }
-.nav .links { display: flex; gap: 24px; margin-left: auto; }
-.nav .links a { color: inherit; text-decoration: none; font-weight: 700; font-size: 16px; }
-.nav .links a:hover { text-decoration: underline; }
-.btn-dl { background: var(--coral-300); color: var(--ink); border-radius: 999px; padding: 10px 20px; font: 700 16px var(--font-body); text-decoration: none; white-space: nowrap; }
-.btn-dl:hover { background: var(--coral-400); }
-@media (max-width: 820px) { .nav .links { display: none; } .nav .btn-dl { margin-left: auto; } }
+/* The top bar is nav.css. */
 
 /* ---------- hero ---------- */
 .hero { text-align: center; padding: 72px 0 40px; }
@@ -233,7 +223,8 @@ p { margin: 0 0 1em; }
 .latest .spark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #dcecf8; color: #1f6f9f; }
 .latest .spark svg { width: 22px; height: 22px; }
 .latest .what { flex: 1; min-width: 0; }
-.latest .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #5f5f5c; }
+/* No all-caps eyebrows (Pip, 2027-01-02): sentence case, quiet. */
+.latest .kicker { display: block; font-size: 14px; font-weight: 600; color: #5f5f5c; }
 .latest .name { display: block; font-family: 'Outfit', system-ui, sans-serif; font-weight: 700; font-size: 20px; margin-top: 2px; }
 .latest .ver { font-weight: 500; color: #5f5f5c; font-size: 16px; }
 .latest .first { display: block; color: #5f5f5c; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -263,3 +254,36 @@ p { margin: 0 0 1em; }
 
 /* The bubble's clip is drawn by WebGL; the element itself stays out of sight. */
 .bubble-clip { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -10px; top: -10px; }
+/* ---------- the roadmap: one row here, the list on roadmap/ ---------- */
+/* Chosen over a full section (Porthole design/site-roadmap.html, C): about
+   200px against 700px, and plans stay out of the pitch. */
+.horizon { padding: 0 24px 88px; }
+.horizon a { display: flex; align-items: center; gap: 18px; max-width: 880px; margin: 0 auto; padding: 20px 24px; background: var(--powder-50); border: 1px solid var(--powder-100); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.horizon a:hover { border-color: #2397dd; transform: translateY(-1px); }
+.horizon .spark { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: #dcecf8; color: var(--powder-700); }
+.horizon .spark svg { width: 24px; height: 24px; }
+.horizon .what { flex: 1; min-width: 0; }
+.horizon .name { display: block; font: 700 20px var(--font-display); }
+.horizon .first { display: block; color: var(--muted); margin-top: 4px; }
+.horizon .go { flex: none; font-weight: 700; color: var(--powder-700); }
+@media (max-width: 600px) { .horizon a { flex-wrap: wrap; } .horizon .go { width: 100%; } }
+
+/* The roadmap page: Next, Soon, Later, each with a line on what it means
+   (after Obsidian's and Sketch's roadmaps), and no dates. The mark fills
+   less as a stage gets further off. Its top (sea band, title plate) is
+   page-head.css, shared with the changelog, so the column is the plate's. */
+.roadmap { padding-bottom: 88px; }
+.roadmap .page-head { margin-bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
+.stage { padding: 32px 0; border-top: 1px solid var(--sand-300); }
+.roadmap .page-head + .stage { border-top: 0; }
+.stage-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 20px; }
+.stage-head h2 { display: flex; align-items: center; gap: 12px; font-size: 28px; margin: 0; }
+.stage-head p { color: var(--muted); font-size: 16px; margin: 0; }
+.stage .mark { flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--powder-700); }
+.stage-next .mark { background: var(--powder-700); }
+.stage-soon .mark { background: linear-gradient(90deg, var(--powder-700) 50%, transparent 50%); }
+.stage ul { list-style: none; margin: 0; padding: 0 0 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.stage li h3 { font-size: 20px; letter-spacing: -0.3px; margin-bottom: .3em; }
+.stage li p { color: var(--muted); font-size: 16px; margin: 0; }
+.roadmap .ask { color: var(--muted); border-top: 1px solid var(--sand-300); padding-top: 32px; margin: 0; }
+@media (max-width: 700px) { .stage ul { grid-template-columns: minmax(0, 1fr); padding-left: 0; } }
