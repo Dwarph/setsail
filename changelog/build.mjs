@@ -177,15 +177,6 @@ function inline(text) {
 
 const anchorFor = (version) => `v${version.replace(/\./g, '-')}`;
 
-const MARK = `<svg class="ss-mark" viewBox="0 0 128 128" width="48" height="48" role="img" aria-label="Set Sail home">
-        <defs><clipPath id="ss-clip"><rect x="22" y="-11" width="106" height="134" rx="53" /></clipPath></defs>
-        <circle cx="64" cy="64" r="51.83" fill="#372C09" />
-        <g clip-path="url(#ss-clip)">
-          <path d="M20.9178 98.1501C38.1476 78.6284 58.2814 53.3357 60.2346 12.0816C60.3562 9.51319 63.4028 8.16243 65.2447 9.95652C98.4063 42.2571 92.4024 77.6525 89.3727 99.9166C89.1975 101.204 88.2149 102.238 86.9375 102.476C63.3015 106.875 52.0229 108.497 22.6036 103.066C20.3208 102.644 19.3816 99.8905 20.9178 98.1501Z" fill="#EDE8CC" />
-        </g>
-        <path d="M65.9688 86.6969C47.2937 84.8465 47.9105 78.6782 27.5554 78.6782C27.5554 78.6782 17.4137 78.6782 6.65336 86.6969C10.6432 94.5211 14.8112 100.318 24.4861 108.566C37.9217 118.836 48.9865 122.617 65.9688 122.215C81.9223 121.836 94.9729 115.5 104.482 107.82C109.332 104.476 120.484 91.7349 123.218 82.451C115.644 78.6782 109.593 78.6782 109.593 78.6782C91.8432 76.4595 85.5368 88.6359 65.9688 86.6969Z" fill="#2397DD" />
-      </svg>`;
-
 /* "22 September 2026" → "2026-09-22", for <time datetime> and the JSON-LD.
  * The date line is free text (see the grammar above), so anything that isn't
  * in this shape just gets no machine-readable date rather than a wrong one. */
@@ -313,6 +304,27 @@ ${entries}
       </section>`;
 }
 
+/* The site's top bar, as on the homepage and the roadmap (../nav.css). Keep
+ * the three in step: links go to pages, never to homepage sections. */
+const NAV = `  <header class="nav">
+    <div class="nav-row">
+      <a class="brand" href="../"><svg viewBox="0 0 128 128" aria-hidden="true">
+      <defs><clipPath id="nav-clip"><rect x="22" y="-11" width="106" height="134" rx="53" /></clipPath></defs>
+      <circle cx="64" cy="64" r="51.83" fill="#372C09" />
+      <g clip-path="url(#nav-clip)">
+        <path d="M20.9178 98.1501C38.1476 78.6284 58.2814 53.3357 60.2346 12.0816C60.3562 9.51319 63.4028 8.16243 65.2447 9.95652C98.4063 42.2571 92.4024 77.6525 89.3727 99.9166C89.1975 101.204 88.2149 102.238 86.9375 102.476C63.3015 106.875 52.0229 108.497 22.6036 103.066C20.3208 102.644 19.3816 99.8905 20.9178 98.1501Z" fill="#EDE8CC" />
+      </g>
+      <path d="M65.9688 86.6969C47.2937 84.8465 47.9105 78.6782 27.5554 78.6782C27.5554 78.6782 17.4137 78.6782 6.65336 86.6969C10.6432 94.5211 14.8112 100.318 24.4861 108.566C37.9217 118.836 48.9865 122.617 65.9688 122.215C81.9223 121.836 94.9729 115.5 104.482 107.82C109.332 104.476 120.484 91.7349 123.218 82.451C115.644 78.6782 109.593 78.6782 109.593 78.6782C91.8432 76.4595 85.5368 88.6359 65.9688 86.6969Z" fill="#2397DD" />
+    </svg><span class="word">Set Sail</span></a>
+      <nav class="links" aria-label="Site">
+        <a href="./" aria-current="page">Changelog</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../support/">Support</a>
+      </nav>
+      <a class="btn-dl" href="../#get">Get Set Sail</a>
+    </div>
+  </header>`;
+
 function renderPage({ h1, lead, releases }) {
   const sections = releases.map(renderRelease).join('\n\n');
 
@@ -344,6 +356,7 @@ function renderPage({ h1, lead, releases }) {
   <link rel="apple-touch-icon" href="../assets/icon.png">
 
   <link rel="stylesheet" href="../setsail.css">
+  <link rel="stylesheet" href="../nav.css">
   <link rel="stylesheet" href="changelog.css">
   <title>Set Sail - Changelog</title>
 
@@ -353,19 +366,12 @@ ${renderJsonLd(releases)}
 </head>
 
 <body>
+${NAV}
+
   <div class="cl-sea" aria-hidden="true"></div>
 
   <main class="cl-page">
     <header class="cl-head">
-      <div class="cl-head-top">
-        <a class="cl-home" href="../">
-          ${MARK}
-        </a>
-        <a class="ss-btn cl-cta" href="${APP_URL}">
-          Get Set Sail
-          <span class="cl-cta-go" aria-hidden="true">&#8599;&#65038;</span>
-        </a>
-      </div>
       <h1 class="ss-title">${escapeHtml(h1)}</h1>
       <p class="ss-lead cl-lead">${inline(lead)}</p>
     </header>
